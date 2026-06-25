@@ -5,7 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**attachment** | **bytes** | attachment to upload | [optional] 
+**attachment** | **bytearray** | attachment to upload | [optional] 
 
 ## Example
 

@@ -2,7 +2,7 @@
 # Usage: referenced via -c flag in the docker run command
 packageName: gitea_async
 projectName: gitea-async-sdk
-packageVersion: "1.25.4"
+packageVersion: "1.26.2"
 library: asyncio
 buildSystem: hatchling
 

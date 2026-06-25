@@ -24,7 +24,6 @@ Name | Type | Description | Notes
 **original_author** | **str** |  | [optional] 
 **original_author_id** | **int** |  | [optional] 
 **pin_order** | **int** |  | [optional] 
-**projects** | [**List[Project]**](Project.md) |  | [optional] 
 **pull_request** | [**PullRequestMeta**](PullRequestMeta.md) |  | [optional] 
 **ref** | **str** |  | [optional] 
 **repository** | [**RepositoryMeta**](RepositoryMeta.md) |  | [optional] 

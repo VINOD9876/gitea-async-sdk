@@ -33,12 +33,10 @@ Method | HTTP request | Description
 [**get_tree**](RepositoryApi.md#get_tree) | **GET** /repos/{owner}/{repo}/git/trees/{sha} | Gets the tree of a repository.
 [**get_workflow_job**](RepositoryApi.md#get_workflow_job) | **GET** /repos/{owner}/{repo}/actions/jobs/{job_id} | Gets a specific workflow job for a workflow run
 [**get_workflow_run**](RepositoryApi.md#get_workflow_run) | **GET** /repos/{owner}/{repo}/actions/runs/{run} | Gets a specific workflow run
-[**get_workflow_run_attempt**](RepositoryApi.md#get_workflow_run_attempt) | **GET** /repos/{owner}/{repo}/actions/runs/{run}/attempts/{attempt} | Gets a specific workflow run attempt
 [**get_workflow_runs**](RepositoryApi.md#get_workflow_runs) | **GET** /repos/{owner}/{repo}/actions/runs | Lists all runs for a repository run
 [**list_action_tasks**](RepositoryApi.md#list_action_tasks) | **GET** /repos/{owner}/{repo}/actions/tasks | List a repository&#39;s action tasks
 [**list_forks**](RepositoryApi.md#list_forks) | **GET** /repos/{owner}/{repo}/forks | List a repository&#39;s forks
 [**list_workflow_jobs**](RepositoryApi.md#list_workflow_jobs) | **GET** /repos/{owner}/{repo}/actions/jobs | Lists all jobs for a repository
-[**list_workflow_run_attempt_jobs**](RepositoryApi.md#list_workflow_run_attempt_jobs) | **GET** /repos/{owner}/{repo}/actions/runs/{run}/attempts/{attempt}/jobs | Lists all jobs for a workflow run attempt
 [**list_workflow_run_jobs**](RepositoryApi.md#list_workflow_run_jobs) | **GET** /repos/{owner}/{repo}/actions/runs/{run}/jobs | Lists all jobs for a workflow run
 [**reject_repo_transfer**](RepositoryApi.md#reject_repo_transfer) | **POST** /repos/{owner}/{repo}/transfer/reject | Reject a repo transfer
 [**repo_add_collaborator**](RepositoryApi.md#repo_add_collaborator) | **PUT** /repos/{owner}/{repo}/collaborators/{collaborator} | Add or Update a collaborator to a repository
@@ -57,8 +55,7 @@ Method | HTTP request | Description
 [**repo_create_hook**](RepositoryApi.md#repo_create_hook) | **POST** /repos/{owner}/{repo}/hooks | Create a hook
 [**repo_create_key**](RepositoryApi.md#repo_create_key) | **POST** /repos/{owner}/{repo}/keys | Add a key to a repository
 [**repo_create_pull_request**](RepositoryApi.md#repo_create_pull_request) | **POST** /repos/{owner}/{repo}/pulls | Create a pull request
-[**repo_create_pull_review**](RepositoryApi.md#repo_create_pull_review) | **POST** /repos/{owner}/{repo}/pulls/{index}/reviews | Create a review to a pull request
-[**repo_create_pull_review_comment_reply**](RepositoryApi.md#repo_create_pull_review_comment_reply) | **POST** /repos/{owner}/{repo}/pulls/{index}/comments/{id}/replies | Reply to a pull request review comment
+[**repo_create_pull_review**](RepositoryApi.md#repo_create_pull_review) | **POST** /repos/{owner}/{repo}/pulls/{index}/reviews | Create a review to an pull request
 [**repo_create_pull_review_requests**](RepositoryApi.md#repo_create_pull_review_requests) | **POST** /repos/{owner}/{repo}/pulls/{index}/requested_reviewers | create review requests for a pull request
 [**repo_create_release**](RepositoryApi.md#repo_create_release) | **POST** /repos/{owner}/{repo}/releases | Create a release
 [**repo_create_release_attachment**](RepositoryApi.md#repo_create_release_attachment) | **POST** /repos/{owner}/{repo}/releases/{id}/assets | Create a release attachment
@@ -180,7 +177,7 @@ Method | HTTP request | Description
 [**repo_search**](RepositoryApi.md#repo_search) | **GET** /repos/search | Search for repositories
 [**repo_signing_key**](RepositoryApi.md#repo_signing_key) | **GET** /repos/{owner}/{repo}/signing-key.gpg | Get signing-key.gpg for given repository
 [**repo_signing_key_ssh**](RepositoryApi.md#repo_signing_key_ssh) | **GET** /repos/{owner}/{repo}/signing-key.pub | Get signing-key.pub for given repository
-[**repo_submit_pull_review**](RepositoryApi.md#repo_submit_pull_review) | **POST** /repos/{owner}/{repo}/pulls/{index}/reviews/{id} | Submit a pending review to a pull request
+[**repo_submit_pull_review**](RepositoryApi.md#repo_submit_pull_review) | **POST** /repos/{owner}/{repo}/pulls/{index}/reviews/{id} | Submit a pending review to an pull request
 [**repo_test_hook**](RepositoryApi.md#repo_test_hook) | **POST** /repos/{owner}/{repo}/hooks/{id}/tests | Test a push webhook
 [**repo_tracked_times**](RepositoryApi.md#repo_tracked_times) | **GET** /repos/{owner}/{repo}/times | List a repo&#39;s tracked times
 [**repo_transfer**](RepositoryApi.md#repo_transfer) | **POST** /repos/{owner}/{repo}/transfer | Transfer a repo ownership
@@ -3839,133 +3836,6 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
-# **get_workflow_run_attempt**
-> ActionWorkflowRun get_workflow_run_attempt(owner, repo, run, attempt)
-
-Gets a specific workflow run attempt
-
-### Example
-
-* Api Key Authentication (TOTPHeader):
-* Api Key Authentication (AuthorizationHeaderToken):
-* Api Key Authentication (SudoHeader):
-* Basic Authentication (BasicAuth):
-* Api Key Authentication (AccessToken):
-* Api Key Authentication (SudoParam):
-* Api Key Authentication (Token):
-
-```python
-import gitea_async
-from gitea_async.models.action_workflow_run import ActionWorkflowRun
-from gitea_async.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to /api/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = gitea_async.Configuration(
-    host = "/api/v1"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: TOTPHeader
-configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
-
-# Configure API key authorization: AuthorizationHeaderToken
-configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
-
-# Configure API key authorization: SudoHeader
-configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
-
-# Configure HTTP basic authorization: BasicAuth
-configuration = gitea_async.Configuration(
-    username = os.environ["USERNAME"],
-    password = os.environ["PASSWORD"]
-)
-
-# Configure API key authorization: AccessToken
-configuration.api_key['AccessToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AccessToken'] = 'Bearer'
-
-# Configure API key authorization: SudoParam
-configuration.api_key['SudoParam'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoParam'] = 'Bearer'
-
-# Configure API key authorization: Token
-configuration.api_key['Token'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Token'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-async with gitea_async.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = gitea_async.RepositoryApi(api_client)
-    owner = 'owner_example' # str | owner of the repo
-    repo = 'repo_example' # str | name of the repository
-    run = 56 # int | id of the run
-    attempt = 56 # int | logical attempt number of the run
-
-    try:
-        # Gets a specific workflow run attempt
-        api_response = await api_instance.get_workflow_run_attempt(owner, repo, run, attempt)
-        print("The response of RepositoryApi->get_workflow_run_attempt:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling RepositoryApi->get_workflow_run_attempt: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **owner** | **str**| owner of the repo | 
- **repo** | **str**| name of the repository | 
- **run** | **int**| id of the run | 
- **attempt** | **int**| logical attempt number of the run | 
-
-### Return type
-
-[**ActionWorkflowRun**](ActionWorkflowRun.md)
-
-### Authorization
-
-[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | WorkflowRun |  -  |
-**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
-**404** | APINotFound is a not found empty response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
 # **get_workflow_runs**
 > ActionWorkflowRunsResponse get_workflow_runs(owner, repo, event=event, branch=branch, status=status, actor=actor, head_sha=head_sha, page=page, limit=limit)
 
@@ -4461,139 +4331,6 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repository | 
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
- **page** | **int**| page number of results to return (1-based) | [optional] 
- **limit** | **int**| page size of results | [optional] 
-
-### Return type
-
-[**ActionWorkflowJobsResponse**](ActionWorkflowJobsResponse.md)
-
-### Authorization
-
-[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | WorkflowJobsList |  -  |
-**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
-**404** | APINotFound is a not found empty response |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **list_workflow_run_attempt_jobs**
-> ActionWorkflowJobsResponse list_workflow_run_attempt_jobs(owner, repo, run, attempt, status=status, page=page, limit=limit)
-
-Lists all jobs for a workflow run attempt
-
-### Example
-
-* Api Key Authentication (TOTPHeader):
-* Api Key Authentication (AuthorizationHeaderToken):
-* Api Key Authentication (SudoHeader):
-* Basic Authentication (BasicAuth):
-* Api Key Authentication (AccessToken):
-* Api Key Authentication (SudoParam):
-* Api Key Authentication (Token):
-
-```python
-import gitea_async
-from gitea_async.models.action_workflow_jobs_response import ActionWorkflowJobsResponse
-from gitea_async.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to /api/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = gitea_async.Configuration(
-    host = "/api/v1"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: TOTPHeader
-configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
-
-# Configure API key authorization: AuthorizationHeaderToken
-configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
-
-# Configure API key authorization: SudoHeader
-configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
-
-# Configure HTTP basic authorization: BasicAuth
-configuration = gitea_async.Configuration(
-    username = os.environ["USERNAME"],
-    password = os.environ["PASSWORD"]
-)
-
-# Configure API key authorization: AccessToken
-configuration.api_key['AccessToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AccessToken'] = 'Bearer'
-
-# Configure API key authorization: SudoParam
-configuration.api_key['SudoParam'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoParam'] = 'Bearer'
-
-# Configure API key authorization: Token
-configuration.api_key['Token'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Token'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-async with gitea_async.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = gitea_async.RepositoryApi(api_client)
-    owner = 'owner_example' # str | owner of the repo
-    repo = 'repo_example' # str | name of the repository
-    run = 56 # int | id of the workflow run
-    attempt = 56 # int | logical attempt number of the run
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
-    page = 56 # int | page number of results to return (1-based) (optional)
-    limit = 56 # int | page size of results (optional)
-
-    try:
-        # Lists all jobs for a workflow run attempt
-        api_response = await api_instance.list_workflow_run_attempt_jobs(owner, repo, run, attempt, status=status, page=page, limit=limit)
-        print("The response of RepositoryApi->list_workflow_run_attempt_jobs:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling RepositoryApi->list_workflow_run_attempt_jobs: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **owner** | **str**| owner of the repo | 
- **repo** | **str**| name of the repository | 
- **run** | **int**| id of the workflow run | 
- **attempt** | **int**| logical attempt number of the run | 
  **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
@@ -6890,7 +6627,7 @@ Name | Type | Description  | Notes
 # **repo_create_pull_review**
 > PullReview repo_create_pull_review(owner, repo, index, body)
 
-Create a review to a pull request
+Create a review to an pull request
 
 ### Example
 
@@ -6972,7 +6709,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     body = gitea_async.CreatePullReviewOptions() # CreatePullReviewOptions | 
 
     try:
-        # Create a review to a pull request
+        # Create a review to an pull request
         api_response = await api_instance.repo_create_pull_review(owner, repo, index, body)
         print("The response of RepositoryApi->repo_create_pull_review:\n")
         pprint(api_response)
@@ -7010,137 +6747,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | PullReview |  -  |
-**404** | APINotFound is a not found empty response |  -  |
-**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **repo_create_pull_review_comment_reply**
-> PullReviewComment repo_create_pull_review_comment_reply(owner, repo, index, id, body)
-
-Reply to a pull request review comment
-
-### Example
-
-* Api Key Authentication (TOTPHeader):
-* Api Key Authentication (AuthorizationHeaderToken):
-* Api Key Authentication (SudoHeader):
-* Basic Authentication (BasicAuth):
-* Api Key Authentication (AccessToken):
-* Api Key Authentication (SudoParam):
-* Api Key Authentication (Token):
-
-```python
-import gitea_async
-from gitea_async.models.create_pull_review_comment_reply_options import CreatePullReviewCommentReplyOptions
-from gitea_async.models.pull_review_comment import PullReviewComment
-from gitea_async.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to /api/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = gitea_async.Configuration(
-    host = "/api/v1"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: TOTPHeader
-configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
-
-# Configure API key authorization: AuthorizationHeaderToken
-configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
-
-# Configure API key authorization: SudoHeader
-configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
-
-# Configure HTTP basic authorization: BasicAuth
-configuration = gitea_async.Configuration(
-    username = os.environ["USERNAME"],
-    password = os.environ["PASSWORD"]
-)
-
-# Configure API key authorization: AccessToken
-configuration.api_key['AccessToken'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['AccessToken'] = 'Bearer'
-
-# Configure API key authorization: SudoParam
-configuration.api_key['SudoParam'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['SudoParam'] = 'Bearer'
-
-# Configure API key authorization: Token
-configuration.api_key['Token'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['Token'] = 'Bearer'
-
-# Enter a context with an instance of the API client
-async with gitea_async.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = gitea_async.RepositoryApi(api_client)
-    owner = 'owner_example' # str | owner of the repo
-    repo = 'repo_example' # str | name of the repo
-    index = 56 # int | index of the pull request
-    id = 56 # int | id of the review comment to reply to
-    body = gitea_async.CreatePullReviewCommentReplyOptions() # CreatePullReviewCommentReplyOptions | 
-
-    try:
-        # Reply to a pull request review comment
-        api_response = await api_instance.repo_create_pull_review_comment_reply(owner, repo, index, id, body)
-        print("The response of RepositoryApi->repo_create_pull_review_comment_reply:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling RepositoryApi->repo_create_pull_review_comment_reply: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **owner** | **str**| owner of the repo | 
- **repo** | **str**| name of the repo | 
- **index** | **int**| index of the pull request | 
- **id** | **int**| id of the review comment to reply to | 
- **body** | [**CreatePullReviewCommentReplyOptions**](CreatePullReviewCommentReplyOptions.md)|  | 
-
-### Return type
-
-[**PullReviewComment**](PullReviewComment.md)
-
-### Authorization
-
-[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
-
-### HTTP request headers
-
- - **Content-Type**: application/json
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**201** | PullComment |  -  |
-**400** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
@@ -7483,7 +7089,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the release
     name = 'name_example' # str | name of the attachment (optional)
-    attachment = None # bytes | attachment to upload (optional)
+    attachment = None # bytearray | attachment to upload (optional)
 
     try:
         # Create a release attachment
@@ -7505,7 +7111,7 @@ Name | Type | Description  | Notes
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the release | 
  **name** | **str**| name of the attachment | [optional] 
- **attachment** | **bytes**| attachment to upload | [optional] 
+ **attachment** | **bytearray**| attachment to upload | [optional] 
 
 ### Return type
 
@@ -16052,7 +15658,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **repo_get_raw_file**
-> bytes repo_get_raw_file(owner, repo, filepath, ref=ref)
+> bytearray repo_get_raw_file(owner, repo, filepath, ref=ref)
 
 Get a file from a repository
 
@@ -16156,7 +15762,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**bytes**
+**bytearray**
 
 ### Authorization
 
@@ -16177,7 +15783,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **repo_get_raw_file_or_lfs**
-> bytes repo_get_raw_file_or_lfs(owner, repo, filepath, ref=ref)
+> bytearray repo_get_raw_file_or_lfs(owner, repo, filepath, ref=ref)
 
 Get a file or it's LFS object from a repository
 
@@ -16281,7 +15887,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-**bytes**
+**bytearray**
 
 ### Authorization
 
@@ -22339,7 +21945,7 @@ Name | Type | Description  | Notes
 # **repo_submit_pull_review**
 > PullReview repo_submit_pull_review(owner, repo, index, id, body)
 
-Submit a pending review to a pull request
+Submit a pending review to an pull request
 
 ### Example
 
@@ -22422,7 +22028,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     body = gitea_async.SubmitPullReviewOptions() # SubmitPullReviewOptions | 
 
     try:
-        # Submit a pending review to a pull request
+        # Submit a pending review to an pull request
         api_response = await api_instance.repo_submit_pull_review(owner, repo, index, id, body)
         print("The response of RepositoryApi->repo_submit_pull_review:\n")
         pprint(api_response)
@@ -24096,7 +23702,6 @@ void (empty response body)
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
-**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -24226,7 +23831,6 @@ Name | Type | Description  | Notes
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
-**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -24354,7 +23958,6 @@ Name | Type | Description  | Notes
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
-**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

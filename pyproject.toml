@@ -4,8 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "gitea-async-sdk"
-version = "1.25.4"
-description = "An async Python SDK for the Gitea API v1.25.4, generated from the official OpenAPI spec."
+version = "1.26.2"
+description = "An async Python SDK for the Gitea API v1.26.2, generated from the official OpenAPI spec."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [

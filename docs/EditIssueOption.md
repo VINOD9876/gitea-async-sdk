@@ -12,7 +12,6 @@ Name | Type | Description | Notes
 **content_version** | **int** | The current version of the issue content to detect conflicts during editing | [optional] 
 **due_date** | **datetime** |  | [optional] 
 **milestone** | **int** |  | [optional] 
-**projects** | **List[int]** | list of project ids to set (replaces existing projects) | [optional] 
 **ref** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
 **title** | **str** |  | [optional] 

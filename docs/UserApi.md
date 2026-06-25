@@ -27,7 +27,7 @@ Method | HTTP request | Description
 [**user_check_user_block**](UserApi.md#user_check_user_block) | **GET** /user/blocks/{username} | Check if a user is blocked by the authenticated user
 [**user_create_hook**](UserApi.md#user_create_hook) | **POST** /user/hooks | Create a hook
 [**user_create_o_auth2_application**](UserApi.md#user_create_o_auth2_application) | **POST** /user/applications/oauth2 | creates a new OAuth2 application
-[**user_create_runner_registration_token**](UserApi.md#user_create_runner_registration_token) | **POST** /user/actions/runners/registration-token | Get a user&#39;s actions runner registration token
+[**user_create_runner_registration_token**](UserApi.md#user_create_runner_registration_token) | **POST** /user/actions/runners/registration-token | Get an user&#39;s actions runner registration token
 [**user_create_token**](UserApi.md#user_create_token) | **POST** /users/{username}/tokens | Create an access token
 [**user_current_check_following**](UserApi.md#user_current_check_following) | **GET** /user/following/{username} | Check whether a user is followed by the authenticated user
 [**user_current_check_starring**](UserApi.md#user_current_check_starring) | **GET** /user/starred/{owner}/{repo} | Whether the authenticated is starring the repo
@@ -2865,7 +2865,7 @@ Name | Type | Description  | Notes
 # **user_create_runner_registration_token**
 > user_create_runner_registration_token()
 
-Get a user's actions runner registration token
+Get an user's actions runner registration token
 
 ### Example
 
@@ -2941,7 +2941,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.UserApi(api_client)
 
     try:
-        # Get a user's actions runner registration token
+        # Get an user's actions runner registration token
         await api_instance.user_create_runner_registration_token()
     except Exception as e:
         print("Exception when calling UserApi->user_create_runner_registration_token: %s\n" % e)
@@ -9126,7 +9126,6 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OAuth2Application |  -  |
-**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
