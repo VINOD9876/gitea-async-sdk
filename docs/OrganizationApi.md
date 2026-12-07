@@ -16,12 +16,15 @@ Method | HTTP request | Description
 [**get_org_variables_list**](OrganizationApi.md#get_org_variables_list) | **GET** /orgs/{org}/actions/variables | Get an org-level variables list
 [**get_org_workflow_jobs**](OrganizationApi.md#get_org_workflow_jobs) | **GET** /orgs/{org}/actions/jobs | Get org-level workflow jobs
 [**get_org_workflow_runs**](OrganizationApi.md#get_org_workflow_runs) | **GET** /orgs/{org}/actions/runs | Get org-level workflow runs
+[**org_add_issue_to_project_column**](OrganizationApi.md#org_add_issue_to_project_column) | **POST** /orgs/{org}/projects/{id}/columns/{column_id}/issues/{issue_id} | Add an issue to a project column
 [**org_add_team_member**](OrganizationApi.md#org_add_team_member) | **PUT** /teams/{id}/members/{username} | Add a team member
 [**org_add_team_repository**](OrganizationApi.md#org_add_team_repository) | **PUT** /teams/{id}/repos/{org}/{repo} | Add a repository to a team
 [**org_conceal_member**](OrganizationApi.md#org_conceal_member) | **DELETE** /orgs/{org}/public_members/{username} | Conceal a user&#39;s membership
 [**org_create**](OrganizationApi.md#org_create) | **POST** /orgs | Create an organization
 [**org_create_hook**](OrganizationApi.md#org_create_hook) | **POST** /orgs/{org}/hooks | Create a hook
 [**org_create_label**](OrganizationApi.md#org_create_label) | **POST** /orgs/{org}/labels | Create a label for an organization
+[**org_create_project**](OrganizationApi.md#org_create_project) | **POST** /orgs/{org}/projects | Create a project owned by an organization
+[**org_create_project_column**](OrganizationApi.md#org_create_project_column) | **POST** /orgs/{org}/projects/{id}/columns | Create a column in a project
 [**org_create_runner_registration_token**](OrganizationApi.md#org_create_runner_registration_token) | **POST** /orgs/{org}/actions/runners/registration-token | Get an organization&#39;s actions runner registration token
 [**org_create_team**](OrganizationApi.md#org_create_team) | **POST** /orgs/{org}/teams | Create a team
 [**org_delete**](OrganizationApi.md#org_delete) | **DELETE** /orgs/{org} | Delete an organization
@@ -29,15 +32,22 @@ Method | HTTP request | Description
 [**org_delete_hook**](OrganizationApi.md#org_delete_hook) | **DELETE** /orgs/{org}/hooks/{id} | Delete a hook
 [**org_delete_label**](OrganizationApi.md#org_delete_label) | **DELETE** /orgs/{org}/labels/{id} | Delete a label
 [**org_delete_member**](OrganizationApi.md#org_delete_member) | **DELETE** /orgs/{org}/members/{username} | Remove a member from an organization
+[**org_delete_project**](OrganizationApi.md#org_delete_project) | **DELETE** /orgs/{org}/projects/{id} | Delete a project
+[**org_delete_project_column**](OrganizationApi.md#org_delete_project_column) | **DELETE** /orgs/{org}/projects/{id}/columns/{column_id} | Delete a project column
+[**org_delete_repos**](OrganizationApi.md#org_delete_repos) | **DELETE** /orgs/{org}/repos | Delete all repositories in an organization
 [**org_delete_team**](OrganizationApi.md#org_delete_team) | **DELETE** /teams/{id} | Delete a team
 [**org_edit**](OrganizationApi.md#org_edit) | **PATCH** /orgs/{org} | Edit an organization
 [**org_edit_hook**](OrganizationApi.md#org_edit_hook) | **PATCH** /orgs/{org}/hooks/{id} | Update a hook
 [**org_edit_label**](OrganizationApi.md#org_edit_label) | **PATCH** /orgs/{org}/labels/{id} | Update a label
+[**org_edit_project**](OrganizationApi.md#org_edit_project) | **PATCH** /orgs/{org}/projects/{id} | Edit a project
+[**org_edit_project_column**](OrganizationApi.md#org_edit_project_column) | **PATCH** /orgs/{org}/projects/{id}/columns/{column_id} | Edit a project column
 [**org_edit_team**](OrganizationApi.md#org_edit_team) | **PATCH** /teams/{id} | Edit a team
 [**org_get**](OrganizationApi.md#org_get) | **GET** /orgs/{org} | Get an organization
 [**org_get_all**](OrganizationApi.md#org_get_all) | **GET** /orgs | Get list of organizations
 [**org_get_hook**](OrganizationApi.md#org_get_hook) | **GET** /orgs/{org}/hooks/{id} | Get a hook
 [**org_get_label**](OrganizationApi.md#org_get_label) | **GET** /orgs/{org}/labels/{id} | Get a single label
+[**org_get_project**](OrganizationApi.md#org_get_project) | **GET** /orgs/{org}/projects/{id} | Get a project
+[**org_get_project_column**](OrganizationApi.md#org_get_project_column) | **GET** /orgs/{org}/projects/{id}/columns/{column_id} | Get a project column
 [**org_get_team**](OrganizationApi.md#org_get_team) | **GET** /teams/{id} | Get a team
 [**org_get_user_permissions**](OrganizationApi.md#org_get_user_permissions) | **GET** /users/{username}/orgs/{org}/permissions | Get user permissions in organization
 [**org_is_member**](OrganizationApi.md#org_is_member) | **GET** /orgs/{org}/members/{username} | Check if a user is a member of an organization
@@ -48,6 +58,9 @@ Method | HTTP request | Description
 [**org_list_hooks**](OrganizationApi.md#org_list_hooks) | **GET** /orgs/{org}/hooks | List an organization&#39;s webhooks
 [**org_list_labels**](OrganizationApi.md#org_list_labels) | **GET** /orgs/{org}/labels | List an organization&#39;s labels
 [**org_list_members**](OrganizationApi.md#org_list_members) | **GET** /orgs/{org}/members | List an organization&#39;s members
+[**org_list_project_column_issues**](OrganizationApi.md#org_list_project_column_issues) | **GET** /orgs/{org}/projects/{id}/columns/{column_id}/issues | List the issues in a project column
+[**org_list_project_columns**](OrganizationApi.md#org_list_project_columns) | **GET** /orgs/{org}/projects/{id}/columns | List a project&#39;s columns
+[**org_list_projects**](OrganizationApi.md#org_list_projects) | **GET** /orgs/{org}/projects | List an organization&#39;s projects
 [**org_list_public_members**](OrganizationApi.md#org_list_public_members) | **GET** /orgs/{org}/public_members | List an organization&#39;s public members
 [**org_list_repos**](OrganizationApi.md#org_list_repos) | **GET** /orgs/{org}/repos | List an organization&#39;s repos
 [**org_list_team_activity_feeds**](OrganizationApi.md#org_list_team_activity_feeds) | **GET** /teams/{id}/activities/feeds | List a team&#39;s activity feeds
@@ -57,9 +70,13 @@ Method | HTTP request | Description
 [**org_list_team_repos**](OrganizationApi.md#org_list_team_repos) | **GET** /teams/{id}/repos | List a team&#39;s repos
 [**org_list_teams**](OrganizationApi.md#org_list_teams) | **GET** /orgs/{org}/teams | List an organization&#39;s teams
 [**org_list_user_orgs**](OrganizationApi.md#org_list_user_orgs) | **GET** /users/{username}/orgs | List a user&#39;s organizations
+[**org_move_project_columns**](OrganizationApi.md#org_move_project_columns) | **POST** /orgs/{org}/projects/{id}/columns/move | Reorder a project&#39;s columns
+[**org_move_project_issue**](OrganizationApi.md#org_move_project_issue) | **POST** /orgs/{org}/projects/{id}/issues/{issue_id}/move | Move an issue between a project&#39;s columns
 [**org_publicize_member**](OrganizationApi.md#org_publicize_member) | **PUT** /orgs/{org}/public_members/{username} | Publicize a user&#39;s membership
+[**org_remove_issue_from_project_column**](OrganizationApi.md#org_remove_issue_from_project_column) | **DELETE** /orgs/{org}/projects/{id}/columns/{column_id}/issues/{issue_id} | Remove an issue from a project column
 [**org_remove_team_member**](OrganizationApi.md#org_remove_team_member) | **DELETE** /teams/{id}/members/{username} | Remove a team member
 [**org_remove_team_repository**](OrganizationApi.md#org_remove_team_repository) | **DELETE** /teams/{id}/repos/{org}/{repo} | Remove a repository from a team
+[**org_set_default_project_column**](OrganizationApi.md#org_set_default_project_column) | **POST** /orgs/{org}/projects/{id}/columns/{column_id}/default | Set a project&#39;s default column
 [**org_update_avatar**](OrganizationApi.md#org_update_avatar) | **POST** /orgs/{org}/avatar | Update Avatar
 [**organization_block_user**](OrganizationApi.md#organization_block_user) | **PUT** /orgs/{org}/blocks/{username} | Block a user
 [**organization_check_user_block**](OrganizationApi.md#organization_check_user_block) | **GET** /orgs/{org}/blocks/{username} | Check if a user is blocked by the organization
@@ -73,7 +90,7 @@ Method | HTTP request | Description
 
 
 # **create_org_repo**
-> Repository create_org_repo(org, body=body)
+> Repository create_org_repo(org, create_repo_option=create_repo_option)
 
 Create a repository in an organization
 
@@ -152,11 +169,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of organization
-    body = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
+    create_repo_option = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
 
     try:
         # Create a repository in an organization
-        api_response = await api_instance.create_org_repo(org, body=body)
+        api_response = await api_instance.create_org_repo(org, create_repo_option=create_repo_option)
         print("The response of OrganizationApi->create_org_repo:\n")
         pprint(api_response)
     except Exception as e:
@@ -171,7 +188,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of organization | 
- **body** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
+ **create_repo_option** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
 
 ### Return type
 
@@ -198,7 +215,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_org_repo_deprecated**
-> Repository create_org_repo_deprecated(org, body=body)
+> Repository create_org_repo_deprecated(org, create_repo_option=create_repo_option)
 
 Create a repository in an organization
 
@@ -277,11 +294,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of organization
-    body = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
+    create_repo_option = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
 
     try:
         # Create a repository in an organization
-        api_response = await api_instance.create_org_repo_deprecated(org, body=body)
+        api_response = await api_instance.create_org_repo_deprecated(org, create_repo_option=create_repo_option)
         print("The response of OrganizationApi->create_org_repo_deprecated:\n")
         pprint(api_response)
     except Exception as e:
@@ -296,7 +313,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of organization | 
- **body** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
+ **create_repo_option** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
 
 ### Return type
 
@@ -323,7 +340,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_org_variable**
-> create_org_variable(org, variablename, body=body)
+> create_org_variable(org, variablename, create_variable_option=create_variable_option)
 
 Create an org-level variable
 
@@ -402,11 +419,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
     variablename = 'variablename_example' # str | name of the variable
-    body = gitea_async.CreateVariableOption() # CreateVariableOption |  (optional)
+    create_variable_option = gitea_async.CreateVariableOption() # CreateVariableOption |  (optional)
 
     try:
         # Create an org-level variable
-        await api_instance.create_org_variable(org, variablename, body=body)
+        await api_instance.create_org_variable(org, variablename, create_variable_option=create_variable_option)
     except Exception as e:
         print("Exception when calling OrganizationApi->create_org_variable: %s\n" % e)
 ```
@@ -420,7 +437,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
  **variablename** | **str**| name of the variable | 
- **body** | [**CreateVariableOption**](CreateVariableOption.md)|  | [optional] 
+ **create_variable_option** | [**CreateVariableOption**](CreateVariableOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1384,7 +1401,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
     limit = 56 # int | page size of results (optional)
 
@@ -1405,7 +1422,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
 
@@ -1513,7 +1530,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     org = 'org_example' # str | name of the organization
     event = 'event_example' # str | workflow event name (optional)
     branch = 'branch_example' # str | workflow branch (optional)
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     actor = 'actor_example' # str | triggered by user (optional)
     head_sha = 'head_sha_example' # str | triggering sha of the workflow run (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
@@ -1538,7 +1555,7 @@ Name | Type | Description  | Notes
  **org** | **str**| name of the organization | 
  **event** | **str**| workflow event name | [optional] 
  **branch** | **str**| workflow branch | [optional] 
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **actor** | **str**| triggered by user | [optional] 
  **head_sha** | **str**| triggering sha of the workflow run | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
@@ -1564,6 +1581,134 @@ Name | Type | Description  | Notes
 **200** | WorkflowRunsList |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_add_issue_to_project_column**
+> org_add_issue_to_project_column(org, id, column_id, issue_id)
+
+Add an issue to a project column
+
+Assigns the issue to the project if it is not a member yet, then places it in the column.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+
+    try:
+        # Add an issue to a project column
+        await api_instance.org_add_issue_to_project_column(org, id, column_id, issue_id)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_add_issue_to_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1930,7 +2075,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_create**
-> Organization org_create(organization)
+> Organization org_create(create_org_option)
 
 Create an organization
 
@@ -2008,11 +2153,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
-    organization = gitea_async.CreateOrgOption() # CreateOrgOption | 
+    create_org_option = gitea_async.CreateOrgOption() # CreateOrgOption | 
 
     try:
         # Create an organization
-        api_response = await api_instance.org_create(organization)
+        api_response = await api_instance.org_create(create_org_option)
         print("The response of OrganizationApi->org_create:\n")
         pprint(api_response)
     except Exception as e:
@@ -2026,7 +2171,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **organization** | [**CreateOrgOption**](CreateOrgOption.md)|  | 
+ **create_org_option** | [**CreateOrgOption**](CreateOrgOption.md)|  | 
 
 ### Return type
 
@@ -2052,7 +2197,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_create_hook**
-> Hook org_create_hook(org, body)
+> Hook org_create_hook(org, create_hook_option)
 
 Create a hook
 
@@ -2131,11 +2276,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
-    body = gitea_async.CreateHookOption() # CreateHookOption | 
+    create_hook_option = gitea_async.CreateHookOption() # CreateHookOption | 
 
     try:
         # Create a hook
-        api_response = await api_instance.org_create_hook(org, body)
+        api_response = await api_instance.org_create_hook(org, create_hook_option)
         print("The response of OrganizationApi->org_create_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -2150,7 +2295,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
- **body** | [**CreateHookOption**](CreateHookOption.md)|  | 
+ **create_hook_option** | [**CreateHookOption**](CreateHookOption.md)|  | 
 
 ### Return type
 
@@ -2175,7 +2320,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_create_label**
-> Label org_create_label(org, body=body)
+> Label org_create_label(org, create_label_option=create_label_option)
 
 Create a label for an organization
 
@@ -2254,11 +2399,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
-    body = gitea_async.CreateLabelOption() # CreateLabelOption |  (optional)
+    create_label_option = gitea_async.CreateLabelOption() # CreateLabelOption |  (optional)
 
     try:
         # Create a label for an organization
-        api_response = await api_instance.org_create_label(org, body=body)
+        api_response = await api_instance.org_create_label(org, create_label_option=create_label_option)
         print("The response of OrganizationApi->org_create_label:\n")
         pprint(api_response)
     except Exception as e:
@@ -2273,7 +2418,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
- **body** | [**CreateLabelOption**](CreateLabelOption.md)|  | [optional] 
+ **create_label_option** | [**CreateLabelOption**](CreateLabelOption.md)|  | [optional] 
 
 ### Return type
 
@@ -2293,6 +2438,257 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | Label |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_create_project**
+> Project org_create_project(org, create_project_option=create_project_option)
+
+Create a project owned by an organization
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.create_project_option import CreateProjectOption
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    create_project_option = gitea_async.CreateProjectOption() # CreateProjectOption |  (optional)
+
+    try:
+        # Create a project owned by an organization
+        api_response = await api_instance.org_create_project(org, create_project_option=create_project_option)
+        print("The response of OrganizationApi->org_create_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_create_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **create_project_option** | [**CreateProjectOption**](CreateProjectOption.md)|  | [optional] 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Project |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_create_project_column**
+> ProjectColumn org_create_project_column(org, id, create_project_column_option=create_project_column_option)
+
+Create a column in a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.create_project_column_option import CreateProjectColumnOption
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    create_project_column_option = gitea_async.CreateProjectColumnOption() # CreateProjectColumnOption |  (optional)
+
+    try:
+        # Create a column in a project
+        api_response = await api_instance.org_create_project_column(org, id, create_project_column_option=create_project_column_option)
+        print("The response of OrganizationApi->org_create_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_create_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **create_project_column_option** | [**CreateProjectColumnOption**](CreateProjectColumnOption.md)|  | [optional] 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | ProjectColumn |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
@@ -2415,7 +2811,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_create_team**
-> Team org_create_team(org, body=body)
+> Team org_create_team(org, create_team_option=create_team_option)
 
 Create a team
 
@@ -2494,11 +2890,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
-    body = gitea_async.CreateTeamOption() # CreateTeamOption |  (optional)
+    create_team_option = gitea_async.CreateTeamOption() # CreateTeamOption |  (optional)
 
     try:
         # Create a team
-        api_response = await api_instance.org_create_team(org, body=body)
+        api_response = await api_instance.org_create_team(org, create_team_option=create_team_option)
         print("The response of OrganizationApi->org_create_team:\n")
         pprint(api_response)
     except Exception as e:
@@ -2513,7 +2909,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
- **body** | [**CreateTeamOption**](CreateTeamOption.md)|  | [optional] 
+ **create_team_option** | [**CreateTeamOption**](CreateTeamOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3129,6 +3525,369 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **org_delete_project**
+> org_delete_project(org, id)
+
+Delete a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+
+    try:
+        # Delete a project
+        await api_instance.org_delete_project(org, id)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_delete_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_delete_project_column**
+> org_delete_project_column(org, id, column_id)
+
+Delete a project column
+
+The default column cannot be deleted while it is still the column new issues land in.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Delete a project column
+        await api_instance.org_delete_project_column(org, id, column_id)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_delete_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_delete_repos**
+> org_delete_repos(org)
+
+Delete all repositories in an organization
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+
+    try:
+        # Delete all repositories in an organization
+        await api_instance.org_delete_repos(org)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_delete_repos: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | APIEmpty is an empty response |  -  |
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **org_delete_team**
 > org_delete_team(id)
 
@@ -3247,7 +4006,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_edit**
-> Organization org_edit(org, body)
+> Organization org_edit(org, edit_org_option)
 
 Edit an organization
 
@@ -3326,11 +4085,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization to edit
-    body = gitea_async.EditOrgOption() # EditOrgOption | 
+    edit_org_option = gitea_async.EditOrgOption() # EditOrgOption | 
 
     try:
         # Edit an organization
-        api_response = await api_instance.org_edit(org, body)
+        api_response = await api_instance.org_edit(org, edit_org_option)
         print("The response of OrganizationApi->org_edit:\n")
         pprint(api_response)
     except Exception as e:
@@ -3345,7 +4104,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization to edit | 
- **body** | [**EditOrgOption**](EditOrgOption.md)|  | 
+ **edit_org_option** | [**EditOrgOption**](EditOrgOption.md)|  | 
 
 ### Return type
 
@@ -3370,7 +4129,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_edit_hook**
-> Hook org_edit_hook(org, id, body=body)
+> Hook org_edit_hook(org, id, edit_hook_option=edit_hook_option)
 
 Update a hook
 
@@ -3450,11 +4209,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
     id = 56 # int | id of the hook to update
-    body = gitea_async.EditHookOption() # EditHookOption |  (optional)
+    edit_hook_option = gitea_async.EditHookOption() # EditHookOption |  (optional)
 
     try:
         # Update a hook
-        api_response = await api_instance.org_edit_hook(org, id, body=body)
+        api_response = await api_instance.org_edit_hook(org, id, edit_hook_option=edit_hook_option)
         print("The response of OrganizationApi->org_edit_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -3470,7 +4229,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
  **id** | **int**| id of the hook to update | 
- **body** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
+ **edit_hook_option** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3495,7 +4254,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **org_edit_label**
-> Label org_edit_label(org, id, body=body)
+> Label org_edit_label(org, id, edit_label_option=edit_label_option)
 
 Update a label
 
@@ -3575,11 +4334,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
     id = 56 # int | id of the label to edit
-    body = gitea_async.EditLabelOption() # EditLabelOption |  (optional)
+    edit_label_option = gitea_async.EditLabelOption() # EditLabelOption |  (optional)
 
     try:
         # Update a label
-        api_response = await api_instance.org_edit_label(org, id, body=body)
+        api_response = await api_instance.org_edit_label(org, id, edit_label_option=edit_label_option)
         print("The response of OrganizationApi->org_edit_label:\n")
         pprint(api_response)
     except Exception as e:
@@ -3595,7 +4354,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
  **id** | **int**| id of the label to edit | 
- **body** | [**EditLabelOption**](EditLabelOption.md)|  | [optional] 
+ **edit_label_option** | [**EditLabelOption**](EditLabelOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3620,8 +4379,263 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **org_edit_project**
+> Project org_edit_project(org, id, edit_project_option=edit_project_option)
+
+Edit a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.edit_project_option import EditProjectOption
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    edit_project_option = gitea_async.EditProjectOption() # EditProjectOption |  (optional)
+
+    try:
+        # Edit a project
+        api_response = await api_instance.org_edit_project(org, id, edit_project_option=edit_project_option)
+        print("The response of OrganizationApi->org_edit_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_edit_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **edit_project_option** | [**EditProjectOption**](EditProjectOption.md)|  | [optional] 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Project |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_edit_project_column**
+> ProjectColumn org_edit_project_column(org, id, column_id, edit_project_column_option=edit_project_column_option)
+
+Edit a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.edit_project_column_option import EditProjectColumnOption
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    edit_project_column_option = gitea_async.EditProjectColumnOption() # EditProjectColumnOption |  (optional)
+
+    try:
+        # Edit a project column
+        api_response = await api_instance.org_edit_project_column(org, id, column_id, edit_project_column_option=edit_project_column_option)
+        print("The response of OrganizationApi->org_edit_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_edit_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **edit_project_column_option** | [**EditProjectColumnOption**](EditProjectColumnOption.md)|  | [optional] 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumn |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **org_edit_team**
-> Team org_edit_team(id, body=body)
+> Team org_edit_team(id, edit_team_option=edit_team_option)
 
 Edit a team
 
@@ -3700,11 +4714,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     id = 56 # int | id of the team to edit
-    body = gitea_async.EditTeamOption() # EditTeamOption |  (optional)
+    edit_team_option = gitea_async.EditTeamOption() # EditTeamOption |  (optional)
 
     try:
         # Edit a team
-        api_response = await api_instance.org_edit_team(id, body=body)
+        api_response = await api_instance.org_edit_team(id, edit_team_option=edit_team_option)
         print("The response of OrganizationApi->org_edit_team:\n")
         pprint(api_response)
     except Exception as e:
@@ -3719,7 +4733,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| id of the team to edit | 
- **body** | [**EditTeamOption**](EditTeamOption.md)|  | [optional] 
+ **edit_team_option** | [**EditTeamOption**](EditTeamOption.md)|  | [optional] 
 
 ### Return type
 
@@ -4224,6 +5238,252 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Label |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_get_project**
+> Project org_get_project(org, id)
+
+Get a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+
+    try:
+        # Get a project
+        api_response = await api_instance.org_get_project(org, id)
+        print("The response of OrganizationApi->org_get_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_get_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Project |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_get_project_column**
+> ProjectColumn org_get_project_column(org, id, column_id)
+
+Get a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Get a project column
+        api_response = await api_instance.org_get_project_column(org, id, column_id)
+        print("The response of OrganizationApi->org_get_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_get_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumn |  -  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -5454,6 +6714,386 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **org_list_project_column_issues**
+> List[Issue] org_list_project_column_issues(org, id, column_id, page=page, limit=limit)
+
+List the issues in a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.issue import Issue
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List the issues in a project column
+        api_response = await api_instance.org_list_project_column_issues(org, id, column_id, page=page, limit=limit)
+        print("The response of OrganizationApi->org_list_project_column_issues:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_list_project_column_issues: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[Issue]**](Issue.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | IssueList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_list_project_columns**
+> List[ProjectColumn] org_list_project_columns(org, id, page=page, limit=limit)
+
+List a project's columns
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List a project's columns
+        api_response = await api_instance.org_list_project_columns(org, id, page=page, limit=limit)
+        print("The response of OrganizationApi->org_list_project_columns:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_list_project_columns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[ProjectColumn]**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumnList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_list_projects**
+> List[Project] org_list_projects(org, state=state, page=page, limit=limit)
+
+List an organization's projects
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    state = 'open' # str | State of the project (open, closed, all) (optional) (default to 'open')
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List an organization's projects
+        api_response = await api_instance.org_list_projects(org, state=state, page=page, limit=limit)
+        print("The response of OrganizationApi->org_list_projects:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_list_projects: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **state** | **str**| State of the project (open, closed, all) | [optional] [default to &#39;open&#39;]
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[Project]**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **org_list_public_members**
 > List[User] org_list_public_members(org, page=page, limit=limit)
 
@@ -6570,6 +8210,259 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **org_move_project_columns**
+> org_move_project_columns(org, id, move_project_columns_option=move_project_columns_option)
+
+Reorder a project's columns
+
+Reorders every column of the project at once. The body lists all column IDs in their new order.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.move_project_columns_option import MoveProjectColumnsOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    move_project_columns_option = gitea_async.MoveProjectColumnsOption() # MoveProjectColumnsOption |  (optional)
+
+    try:
+        # Reorder a project's columns
+        await api_instance.org_move_project_columns(org, id, move_project_columns_option=move_project_columns_option)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_move_project_columns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **move_project_columns_option** | [**MoveProjectColumnsOption**](MoveProjectColumnsOption.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_move_project_issue**
+> org_move_project_issue(org, id, issue_id, move_project_issue_option=move_project_issue_option)
+
+Move an issue between a project's columns
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.move_project_issue_option import MoveProjectIssueOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+    move_project_issue_option = gitea_async.MoveProjectIssueOption() # MoveProjectIssueOption |  (optional)
+
+    try:
+        # Move an issue between a project's columns
+        await api_instance.org_move_project_issue(org, id, issue_id, move_project_issue_option=move_project_issue_option)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_move_project_issue: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+ **move_project_issue_option** | [**MoveProjectIssueOption**](MoveProjectIssueOption.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **org_publicize_member**
 > org_publicize_member(org, username)
 
@@ -6687,6 +8580,131 @@ void (empty response body)
 **204** | membership publicized |  -  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **org_remove_issue_from_project_column**
+> org_remove_issue_from_project_column(org, id, column_id, issue_id)
+
+Remove an issue from a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+
+    try:
+        # Remove an issue from a project column
+        await api_instance.org_remove_issue_from_project_column(org, id, column_id, issue_id)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_remove_issue_from_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -6933,8 +8951,132 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **org_set_default_project_column**
+> org_set_default_project_column(org, id, column_id)
+
+Set a project's default column
+
+The default column is where newly assigned issues land.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.OrganizationApi(api_client)
+    org = 'org_example' # str | name of the organization
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Set a project's default column
+        await api_instance.org_set_default_project_column(org, id, column_id)
+    except Exception as e:
+        print("Exception when calling OrganizationApi->org_set_default_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **org** | **str**| name of the organization | 
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **org_update_avatar**
-> org_update_avatar(org, body=body)
+> org_update_avatar(org, update_user_avatar_option=update_user_avatar_option)
 
 Update Avatar
 
@@ -7012,11 +9154,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
-    body = gitea_async.UpdateUserAvatarOption() # UpdateUserAvatarOption |  (optional)
+    update_user_avatar_option = gitea_async.UpdateUserAvatarOption() # UpdateUserAvatarOption |  (optional)
 
     try:
         # Update Avatar
-        await api_instance.org_update_avatar(org, body=body)
+        await api_instance.org_update_avatar(org, update_user_avatar_option=update_user_avatar_option)
     except Exception as e:
         print("Exception when calling OrganizationApi->org_update_avatar: %s\n" % e)
 ```
@@ -7029,7 +9171,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
- **body** | [**UpdateUserAvatarOption**](UpdateUserAvatarOption.md)|  | [optional] 
+ **update_user_avatar_option** | [**UpdateUserAvatarOption**](UpdateUserAvatarOption.md)|  | [optional] 
 
 ### Return type
 
@@ -7538,7 +9680,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **rename_org**
-> rename_org(org, body)
+> rename_org(org, rename_org_option)
 
 Rename an organization
 
@@ -7616,11 +9758,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | existing org name
-    body = gitea_async.RenameOrgOption() # RenameOrgOption | 
+    rename_org_option = gitea_async.RenameOrgOption() # RenameOrgOption | 
 
     try:
         # Rename an organization
-        await api_instance.rename_org(org, body)
+        await api_instance.rename_org(org, rename_org_option)
     except Exception as e:
         print("Exception when calling OrganizationApi->rename_org: %s\n" % e)
 ```
@@ -7633,7 +9775,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| existing org name | 
- **body** | [**RenameOrgOption**](RenameOrgOption.md)|  | 
+ **rename_org_option** | [**RenameOrgOption**](RenameOrgOption.md)|  | 
 
 ### Return type
 
@@ -7787,7 +9929,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_org_runner**
-> ActionRunner update_org_runner(org, runner_id, body=body)
+> ActionRunner update_org_runner(org, runner_id, edit_action_runner_option=edit_action_runner_option)
 
 Update an org-level runner
 
@@ -7867,11 +10009,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
     runner_id = 'runner_id_example' # str | id of the runner
-    body = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
+    edit_action_runner_option = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
 
     try:
         # Update an org-level runner
-        api_response = await api_instance.update_org_runner(org, runner_id, body=body)
+        api_response = await api_instance.update_org_runner(org, runner_id, edit_action_runner_option=edit_action_runner_option)
         print("The response of OrganizationApi->update_org_runner:\n")
         pprint(api_response)
     except Exception as e:
@@ -7887,7 +10029,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
  **runner_id** | **str**| id of the runner | 
- **body** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
+ **edit_action_runner_option** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
 
 ### Return type
 
@@ -7914,7 +10056,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_org_secret**
-> update_org_secret(org, secretname, body=body)
+> update_org_secret(org, secretname, create_or_update_secret_option=create_or_update_secret_option)
 
 Create or Update a secret value in an organization
 
@@ -7993,11 +10135,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of organization
     secretname = 'secretname_example' # str | name of the secret
-    body = gitea_async.CreateOrUpdateSecretOption() # CreateOrUpdateSecretOption |  (optional)
+    create_or_update_secret_option = gitea_async.CreateOrUpdateSecretOption() # CreateOrUpdateSecretOption |  (optional)
 
     try:
         # Create or Update a secret value in an organization
-        await api_instance.update_org_secret(org, secretname, body=body)
+        await api_instance.update_org_secret(org, secretname, create_or_update_secret_option=create_or_update_secret_option)
     except Exception as e:
         print("Exception when calling OrganizationApi->update_org_secret: %s\n" % e)
 ```
@@ -8011,7 +10153,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of organization | 
  **secretname** | **str**| name of the secret | 
- **body** | [**CreateOrUpdateSecretOption**](CreateOrUpdateSecretOption.md)|  | [optional] 
+ **create_or_update_secret_option** | [**CreateOrUpdateSecretOption**](CreateOrUpdateSecretOption.md)|  | [optional] 
 
 ### Return type
 
@@ -8038,7 +10180,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_org_variable**
-> update_org_variable(org, variablename, body=body)
+> update_org_variable(org, variablename, update_variable_option=update_variable_option)
 
 Update an org-level variable
 
@@ -8117,11 +10259,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.OrganizationApi(api_client)
     org = 'org_example' # str | name of the organization
     variablename = 'variablename_example' # str | name of the variable
-    body = gitea_async.UpdateVariableOption() # UpdateVariableOption |  (optional)
+    update_variable_option = gitea_async.UpdateVariableOption() # UpdateVariableOption |  (optional)
 
     try:
         # Update an org-level variable
-        await api_instance.update_org_variable(org, variablename, body=body)
+        await api_instance.update_org_variable(org, variablename, update_variable_option=update_variable_option)
     except Exception as e:
         print("Exception when calling OrganizationApi->update_org_variable: %s\n" % e)
 ```
@@ -8135,7 +10277,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **org** | **str**| name of the organization | 
  **variablename** | **str**| name of the variable | 
- **body** | [**UpdateVariableOption**](UpdateVariableOption.md)|  | [optional] 
+ **update_variable_option** | [**UpdateVariableOption**](UpdateVariableOption.md)|  | [optional] 
 
 ### Return type
 

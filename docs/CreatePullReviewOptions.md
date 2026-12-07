@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **body** | **str** |  | [optional] 
 **comments** | [**List[CreatePullReviewComment]**](CreatePullReviewComment.md) |  | [optional] 
 **commit_id** | **str** |  | [optional] 
-**event** | **str** |  | [optional] 
+**event** | [**ReviewStateType**](ReviewStateType.md) |  | [optional] 
 
 ## Example
 

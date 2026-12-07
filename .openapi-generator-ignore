@@ -17,7 +17,19 @@
 # This matches foo/bar/qux, foo/baz/qux, and foo/bar/baz/qux
 
 # You can also negate patterns with an exclamation (!).
-# For example, you can ignore all files in a docs folder with the file extension .md:
-#docs/*.md
-# Then explicitly reverse the ignore rule for a single file:
-#!docs/README.md
+# Hand-maintained repository files preserved across SDK regenerations
+pyproject.toml
+.github/workflows/publish.yml
+.gitignore
+scripts/*
+
+# Unused generator scaffolding (repo uses hatchling via pyproject.toml and GitHub Actions)
+.github/workflows/python.yml
+setup.py
+setup.cfg
+tox.ini
+git_push.sh
+.gitlab-ci.yml
+.travis.yml
+.openapi-generator/*
+
