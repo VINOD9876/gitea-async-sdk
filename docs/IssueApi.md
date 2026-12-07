@@ -4,9 +4,11 @@ All URIs are relative to */api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**issue_add_assignees**](IssueApi.md#issue_add_assignees) | **POST** /repos/{owner}/{repo}/issues/{index}/assignees | Add assignees to an issue
 [**issue_add_label**](IssueApi.md#issue_add_label) | **POST** /repos/{owner}/{repo}/issues/{index}/labels | Add a label to an issue
 [**issue_add_subscription**](IssueApi.md#issue_add_subscription) | **PUT** /repos/{owner}/{repo}/issues/{index}/subscriptions/{user} | Subscribe user to issue
 [**issue_add_time**](IssueApi.md#issue_add_time) | **POST** /repos/{owner}/{repo}/issues/{index}/times | Add tracked time to a issue
+[**issue_check_assignee**](IssueApi.md#issue_check_assignee) | **GET** /repos/{owner}/{repo}/issues/{index}/assignees/{assignee} | Check if a user can be assigned to an issue
 [**issue_check_subscription**](IssueApi.md#issue_check_subscription) | **GET** /repos/{owner}/{repo}/issues/{index}/subscriptions/check | Check if user is subscribed to an issue
 [**issue_clear_labels**](IssueApi.md#issue_clear_labels) | **DELETE** /repos/{owner}/{repo}/issues/{index}/labels | Remove all labels from an issue
 [**issue_create_comment**](IssueApi.md#issue_create_comment) | **POST** /repos/{owner}/{repo}/issues/{index}/comments | Add a comment to an issue
@@ -59,6 +61,7 @@ Method | HTTP request | Description
 [**issue_lock_issue**](IssueApi.md#issue_lock_issue) | **PUT** /repos/{owner}/{repo}/issues/{index}/lock | Lock an issue
 [**issue_post_comment_reaction**](IssueApi.md#issue_post_comment_reaction) | **POST** /repos/{owner}/{repo}/issues/comments/{id}/reactions | Add a reaction to a comment of an issue
 [**issue_post_issue_reaction**](IssueApi.md#issue_post_issue_reaction) | **POST** /repos/{owner}/{repo}/issues/{index}/reactions | Add a reaction to an issue
+[**issue_remove_assignees**](IssueApi.md#issue_remove_assignees) | **DELETE** /repos/{owner}/{repo}/issues/{index}/assignees | Remove assignees from an issue
 [**issue_remove_issue_blocking**](IssueApi.md#issue_remove_issue_blocking) | **DELETE** /repos/{owner}/{repo}/issues/{index}/blocks | Unblock the issue given in the body by the issue in path
 [**issue_remove_issue_dependencies**](IssueApi.md#issue_remove_issue_dependencies) | **DELETE** /repos/{owner}/{repo}/issues/{index}/dependencies | Remove an issue dependency
 [**issue_remove_label**](IssueApi.md#issue_remove_label) | **DELETE** /repos/{owner}/{repo}/issues/{index}/labels/{id} | Remove a label from an issue
@@ -75,8 +78,138 @@ Method | HTTP request | Description
 [**unpin_issue**](IssueApi.md#unpin_issue) | **DELETE** /repos/{owner}/{repo}/issues/{index}/pin | Unpin an Issue
 
 
+# **issue_add_assignees**
+> Issue issue_add_assignees(owner, repo, index, issue_assignees_option)
+
+Add assignees to an issue
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.issue import Issue
+from gitea_async.models.issue_assignees_option import IssueAssigneesOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.IssueApi(api_client)
+    owner = 'owner_example' # str | owner of the repo
+    repo = 'repo_example' # str | name of the repo
+    index = 56 # int | index of the issue
+    issue_assignees_option = gitea_async.IssueAssigneesOption() # IssueAssigneesOption | 
+
+    try:
+        # Add assignees to an issue
+        api_response = await api_instance.issue_add_assignees(owner, repo, index, issue_assignees_option)
+        print("The response of IssueApi->issue_add_assignees:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IssueApi->issue_add_assignees: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **owner** | **str**| owner of the repo | 
+ **repo** | **str**| name of the repo | 
+ **index** | **int**| index of the issue | 
+ **issue_assignees_option** | [**IssueAssigneesOption**](IssueAssigneesOption.md)|  | 
+
+### Return type
+
+[**Issue**](Issue.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Issue |  -  |
+**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **issue_add_label**
-> List[Label] issue_add_label(owner, repo, index, body=body)
+> List[Label] issue_add_label(owner, repo, index, issue_labels_option=issue_labels_option)
 
 Add a label to an issue
 
@@ -157,11 +290,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    body = gitea_async.IssueLabelsOption() # IssueLabelsOption |  (optional)
+    issue_labels_option = gitea_async.IssueLabelsOption() # IssueLabelsOption |  (optional)
 
     try:
         # Add a label to an issue
-        api_response = await api_instance.issue_add_label(owner, repo, index, body=body)
+        api_response = await api_instance.issue_add_label(owner, repo, index, issue_labels_option=issue_labels_option)
         print("The response of IssueApi->issue_add_label:\n")
         pprint(api_response)
     except Exception as e:
@@ -178,7 +311,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **body** | [**IssueLabelsOption**](IssueLabelsOption.md)|  | [optional] 
+ **issue_labels_option** | [**IssueLabelsOption**](IssueLabelsOption.md)|  | [optional] 
 
 ### Return type
 
@@ -200,6 +333,7 @@ Name | Type | Description  | Notes
 **200** | LabelList |  -  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -329,7 +463,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_add_time**
-> TrackedTime issue_add_time(owner, repo, index, body=body)
+> TrackedTime issue_add_time(owner, repo, index, add_time_option=add_time_option)
 
 Add tracked time to a issue
 
@@ -410,11 +544,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    body = gitea_async.AddTimeOption() # AddTimeOption |  (optional)
+    add_time_option = gitea_async.AddTimeOption() # AddTimeOption |  (optional)
 
     try:
         # Add tracked time to a issue
-        api_response = await api_instance.issue_add_time(owner, repo, index, body=body)
+        api_response = await api_instance.issue_add_time(owner, repo, index, add_time_option=add_time_option)
         print("The response of IssueApi->issue_add_time:\n")
         pprint(api_response)
     except Exception as e:
@@ -431,7 +565,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **body** | [**AddTimeOption**](AddTimeOption.md)|  | [optional] 
+ **add_time_option** | [**AddTimeOption**](AddTimeOption.md)|  | [optional] 
 
 ### Return type
 
@@ -453,6 +587,130 @@ Name | Type | Description  | Notes
 **200** | TrackedTime |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **issue_check_assignee**
+> issue_check_assignee(owner, repo, index, assignee)
+
+Check if a user can be assigned to an issue
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.IssueApi(api_client)
+    owner = 'owner_example' # str | owner of the repo
+    repo = 'repo_example' # str | name of the repo
+    index = 56 # int | index of the issue
+    assignee = 'assignee_example' # str | username of the user to check for being an assignee
+
+    try:
+        # Check if a user can be assigned to an issue
+        await api_instance.issue_check_assignee(owner, repo, index, assignee)
+    except Exception as e:
+        print("Exception when calling IssueApi->issue_check_assignee: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **owner** | **str**| owner of the repo | 
+ **repo** | **str**| name of the repo | 
+ **index** | **int**| index of the issue | 
+ **assignee** | **str**| username of the user to check for being an assignee | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -700,11 +958,12 @@ void (empty response body)
 **204** | APIEmpty is an empty response |  -  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_comment**
-> Comment issue_create_comment(owner, repo, index, body=body)
+> Comment issue_create_comment(owner, repo, index, create_issue_comment_option=create_issue_comment_option)
 
 Add a comment to an issue
 
@@ -785,11 +1044,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    body = gitea_async.CreateIssueCommentOption() # CreateIssueCommentOption |  (optional)
+    create_issue_comment_option = gitea_async.CreateIssueCommentOption() # CreateIssueCommentOption |  (optional)
 
     try:
         # Add a comment to an issue
-        api_response = await api_instance.issue_create_comment(owner, repo, index, body=body)
+        api_response = await api_instance.issue_create_comment(owner, repo, index, create_issue_comment_option=create_issue_comment_option)
         print("The response of IssueApi->issue_create_comment:\n")
         pprint(api_response)
     except Exception as e:
@@ -806,7 +1065,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **body** | [**CreateIssueCommentOption**](CreateIssueCommentOption.md)|  | [optional] 
+ **create_issue_comment_option** | [**CreateIssueCommentOption**](CreateIssueCommentOption.md)|  | [optional] 
 
 ### Return type
 
@@ -833,7 +1092,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_issue**
-> Issue issue_create_issue(owner, repo, body=body)
+> Issue issue_create_issue(owner, repo, create_issue_option=create_issue_option)
 
 Create an issue. If using deadline only the date will be taken into account, and time of day ignored.
 
@@ -913,11 +1172,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.IssueApi(api_client)
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
-    body = gitea_async.CreateIssueOption() # CreateIssueOption |  (optional)
+    create_issue_option = gitea_async.CreateIssueOption() # CreateIssueOption |  (optional)
 
     try:
         # Create an issue. If using deadline only the date will be taken into account, and time of day ignored.
-        api_response = await api_instance.issue_create_issue(owner, repo, body=body)
+        api_response = await api_instance.issue_create_issue(owner, repo, create_issue_option=create_issue_option)
         print("The response of IssueApi->issue_create_issue:\n")
         pprint(api_response)
     except Exception as e:
@@ -933,7 +1192,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
- **body** | [**CreateIssueOption**](CreateIssueOption.md)|  | [optional] 
+ **create_issue_option** | [**CreateIssueOption**](CreateIssueOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1042,7 +1301,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    attachment = None # bytearray | attachment to upload
+    attachment = None # bytes | attachment to upload
     name = 'name_example' # str | name of the attachment (optional)
 
     try:
@@ -1064,7 +1323,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **attachment** | **bytearray**| attachment to upload | 
+ **attachment** | **bytes**| attachment to upload | 
  **name** | **str**| name of the attachment | [optional] 
 
 ### Return type
@@ -1094,7 +1353,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_issue_blocking**
-> Issue issue_create_issue_blocking(owner, repo, index, body=body)
+> Issue issue_create_issue_blocking(owner, repo, index, issue_meta=issue_meta)
 
 Block the issue given in the body by the issue in path
 
@@ -1175,11 +1434,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 'index_example' # str | index of the issue
-    body = gitea_async.IssueMeta() # IssueMeta |  (optional)
+    issue_meta = gitea_async.IssueMeta() # IssueMeta |  (optional)
 
     try:
         # Block the issue given in the body by the issue in path
-        api_response = await api_instance.issue_create_issue_blocking(owner, repo, index, body=body)
+        api_response = await api_instance.issue_create_issue_blocking(owner, repo, index, issue_meta=issue_meta)
         print("The response of IssueApi->issue_create_issue_blocking:\n")
         pprint(api_response)
     except Exception as e:
@@ -1196,7 +1455,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **str**| index of the issue | 
- **body** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
+ **issue_meta** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
 
 ### Return type
 
@@ -1301,7 +1560,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the comment
-    attachment = None # bytearray | attachment to upload
+    attachment = None # bytes | attachment to upload
     name = 'name_example' # str | name of the attachment (optional)
 
     try:
@@ -1323,7 +1582,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the comment | 
- **attachment** | **bytearray**| attachment to upload | 
+ **attachment** | **bytes**| attachment to upload | 
  **name** | **str**| name of the attachment | [optional] 
 
 ### Return type
@@ -1354,7 +1613,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_issue_dependencies**
-> Issue issue_create_issue_dependencies(owner, repo, index, body=body)
+> Issue issue_create_issue_dependencies(owner, repo, index, issue_meta=issue_meta)
 
 Make the issue in the url depend on the issue in the form.
 
@@ -1435,11 +1694,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 'index_example' # str | index of the issue
-    body = gitea_async.IssueMeta() # IssueMeta |  (optional)
+    issue_meta = gitea_async.IssueMeta() # IssueMeta |  (optional)
 
     try:
         # Make the issue in the url depend on the issue in the form.
-        api_response = await api_instance.issue_create_issue_dependencies(owner, repo, index, body=body)
+        api_response = await api_instance.issue_create_issue_dependencies(owner, repo, index, issue_meta=issue_meta)
         print("The response of IssueApi->issue_create_issue_dependencies:\n")
         pprint(api_response)
     except Exception as e:
@@ -1456,7 +1715,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **str**| index of the issue | 
- **body** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
+ **issue_meta** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
 
 ### Return type
 
@@ -1482,7 +1741,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_label**
-> Label issue_create_label(owner, repo, body=body)
+> Label issue_create_label(owner, repo, create_label_option=create_label_option)
 
 Create a label
 
@@ -1562,11 +1821,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.IssueApi(api_client)
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
-    body = gitea_async.CreateLabelOption() # CreateLabelOption |  (optional)
+    create_label_option = gitea_async.CreateLabelOption() # CreateLabelOption |  (optional)
 
     try:
         # Create a label
-        api_response = await api_instance.issue_create_label(owner, repo, body=body)
+        api_response = await api_instance.issue_create_label(owner, repo, create_label_option=create_label_option)
         print("The response of IssueApi->issue_create_label:\n")
         pprint(api_response)
     except Exception as e:
@@ -1582,7 +1841,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
- **body** | [**CreateLabelOption**](CreateLabelOption.md)|  | [optional] 
+ **create_label_option** | [**CreateLabelOption**](CreateLabelOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1608,7 +1867,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_create_milestone**
-> Milestone issue_create_milestone(owner, repo, body=body)
+> Milestone issue_create_milestone(owner, repo, create_milestone_option=create_milestone_option)
 
 Create a milestone
 
@@ -1688,11 +1947,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.IssueApi(api_client)
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
-    body = gitea_async.CreateMilestoneOption() # CreateMilestoneOption |  (optional)
+    create_milestone_option = gitea_async.CreateMilestoneOption() # CreateMilestoneOption |  (optional)
 
     try:
         # Create a milestone
-        api_response = await api_instance.issue_create_milestone(owner, repo, body=body)
+        api_response = await api_instance.issue_create_milestone(owner, repo, create_milestone_option=create_milestone_option)
         print("The response of IssueApi->issue_create_milestone:\n")
         pprint(api_response)
     except Exception as e:
@@ -1708,7 +1967,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
- **body** | [**CreateMilestoneOption**](CreateMilestoneOption.md)|  | [optional] 
+ **create_milestone_option** | [**CreateMilestoneOption**](CreateMilestoneOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1851,6 +2110,7 @@ void (empty response body)
 **204** | APIEmpty is an empty response |  -  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2101,7 +2361,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_delete_comment_reaction**
-> issue_delete_comment_reaction(owner, repo, id, content=content)
+> issue_delete_comment_reaction(owner, repo, id, edit_reaction_option=edit_reaction_option)
 
 Remove a reaction from a comment of an issue
 
@@ -2181,11 +2441,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the comment to edit
-    content = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
+    edit_reaction_option = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
 
     try:
         # Remove a reaction from a comment of an issue
-        await api_instance.issue_delete_comment_reaction(owner, repo, id, content=content)
+        await api_instance.issue_delete_comment_reaction(owner, repo, id, edit_reaction_option=edit_reaction_option)
     except Exception as e:
         print("Exception when calling IssueApi->issue_delete_comment_reaction: %s\n" % e)
 ```
@@ -2200,7 +2460,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the comment to edit | 
- **content** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
+ **edit_reaction_option** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
 
 ### Return type
 
@@ -2474,7 +2734,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_delete_issue_reaction**
-> issue_delete_issue_reaction(owner, repo, index, content=content)
+> issue_delete_issue_reaction(owner, repo, index, edit_reaction_option=edit_reaction_option)
 
 Remove a reaction from an issue
 
@@ -2554,11 +2814,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    content = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
+    edit_reaction_option = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
 
     try:
         # Remove a reaction from an issue
-        await api_instance.issue_delete_issue_reaction(owner, repo, index, content=content)
+        await api_instance.issue_delete_issue_reaction(owner, repo, index, edit_reaction_option=edit_reaction_option)
     except Exception as e:
         print("Exception when calling IssueApi->issue_delete_issue_reaction: %s\n" % e)
 ```
@@ -2573,7 +2833,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **content** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
+ **edit_reaction_option** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3214,7 +3474,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_comment**
-> Comment issue_edit_comment(owner, repo, id, body=body)
+> Comment issue_edit_comment(owner, repo, id, edit_issue_comment_option=edit_issue_comment_option)
 
 Edit a comment
 
@@ -3295,11 +3555,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the comment to edit
-    body = gitea_async.EditIssueCommentOption() # EditIssueCommentOption |  (optional)
+    edit_issue_comment_option = gitea_async.EditIssueCommentOption() # EditIssueCommentOption |  (optional)
 
     try:
         # Edit a comment
-        api_response = await api_instance.issue_edit_comment(owner, repo, id, body=body)
+        api_response = await api_instance.issue_edit_comment(owner, repo, id, edit_issue_comment_option=edit_issue_comment_option)
         print("The response of IssueApi->issue_edit_comment:\n")
         pprint(api_response)
     except Exception as e:
@@ -3316,7 +3576,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the comment to edit | 
- **body** | [**EditIssueCommentOption**](EditIssueCommentOption.md)|  | [optional] 
+ **edit_issue_comment_option** | [**EditIssueCommentOption**](EditIssueCommentOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3344,7 +3604,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_comment_deprecated**
-> Comment issue_edit_comment_deprecated(owner, repo, index, id, body=body)
+> Comment issue_edit_comment_deprecated(owner, repo, index, id, edit_issue_comment_option=edit_issue_comment_option)
 
 Edit a comment
 
@@ -3426,11 +3686,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | this parameter is ignored
     id = 56 # int | id of the comment to edit
-    body = gitea_async.EditIssueCommentOption() # EditIssueCommentOption |  (optional)
+    edit_issue_comment_option = gitea_async.EditIssueCommentOption() # EditIssueCommentOption |  (optional)
 
     try:
         # Edit a comment
-        api_response = await api_instance.issue_edit_comment_deprecated(owner, repo, index, id, body=body)
+        api_response = await api_instance.issue_edit_comment_deprecated(owner, repo, index, id, edit_issue_comment_option=edit_issue_comment_option)
         print("The response of IssueApi->issue_edit_comment_deprecated:\n")
         pprint(api_response)
     except Exception as e:
@@ -3448,7 +3708,7 @@ Name | Type | Description  | Notes
  **repo** | **str**| name of the repo | 
  **index** | **int**| this parameter is ignored | 
  **id** | **int**| id of the comment to edit | 
- **body** | [**EditIssueCommentOption**](EditIssueCommentOption.md)|  | [optional] 
+ **edit_issue_comment_option** | [**EditIssueCommentOption**](EditIssueCommentOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3475,7 +3735,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_issue**
-> Issue issue_edit_issue(owner, repo, index, body=body)
+> Issue issue_edit_issue(owner, repo, index, edit_issue_option=edit_issue_option)
 
 Edit an issue. If using deadline only the date will be taken into account, and time of day ignored.
 
@@ -3560,11 +3820,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue to edit
-    body = gitea_async.EditIssueOption() # EditIssueOption |  (optional)
+    edit_issue_option = gitea_async.EditIssueOption() # EditIssueOption |  (optional)
 
     try:
         # Edit an issue. If using deadline only the date will be taken into account, and time of day ignored.
-        api_response = await api_instance.issue_edit_issue(owner, repo, index, body=body)
+        api_response = await api_instance.issue_edit_issue(owner, repo, index, edit_issue_option=edit_issue_option)
         print("The response of IssueApi->issue_edit_issue:\n")
         pprint(api_response)
     except Exception as e:
@@ -3581,7 +3841,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue to edit | 
- **body** | [**EditIssueOption**](EditIssueOption.md)|  | [optional] 
+ **edit_issue_option** | [**EditIssueOption**](EditIssueOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3604,11 +3864,12 @@ Name | Type | Description  | Notes
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **412** | APIError is error format response |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_issue_attachment**
-> Attachment issue_edit_issue_attachment(owner, repo, index, attachment_id, body=body)
+> Attachment issue_edit_issue_attachment(owner, repo, index, attachment_id, edit_attachment_options=edit_attachment_options)
 
 Edit an issue attachment
 
@@ -3690,11 +3951,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
     attachment_id = 56 # int | id of the attachment to edit
-    body = gitea_async.EditAttachmentOptions() # EditAttachmentOptions |  (optional)
+    edit_attachment_options = gitea_async.EditAttachmentOptions() # EditAttachmentOptions |  (optional)
 
     try:
         # Edit an issue attachment
-        api_response = await api_instance.issue_edit_issue_attachment(owner, repo, index, attachment_id, body=body)
+        api_response = await api_instance.issue_edit_issue_attachment(owner, repo, index, attachment_id, edit_attachment_options=edit_attachment_options)
         print("The response of IssueApi->issue_edit_issue_attachment:\n")
         pprint(api_response)
     except Exception as e:
@@ -3712,7 +3973,7 @@ Name | Type | Description  | Notes
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
  **attachment_id** | **int**| id of the attachment to edit | 
- **body** | [**EditAttachmentOptions**](EditAttachmentOptions.md)|  | [optional] 
+ **edit_attachment_options** | [**EditAttachmentOptions**](EditAttachmentOptions.md)|  | [optional] 
 
 ### Return type
 
@@ -3739,7 +4000,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_issue_comment_attachment**
-> Attachment issue_edit_issue_comment_attachment(owner, repo, id, attachment_id, body=body)
+> Attachment issue_edit_issue_comment_attachment(owner, repo, id, attachment_id, edit_attachment_options=edit_attachment_options)
 
 Edit a comment attachment
 
@@ -3821,11 +4082,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the comment
     attachment_id = 56 # int | id of the attachment to edit
-    body = gitea_async.EditAttachmentOptions() # EditAttachmentOptions |  (optional)
+    edit_attachment_options = gitea_async.EditAttachmentOptions() # EditAttachmentOptions |  (optional)
 
     try:
         # Edit a comment attachment
-        api_response = await api_instance.issue_edit_issue_comment_attachment(owner, repo, id, attachment_id, body=body)
+        api_response = await api_instance.issue_edit_issue_comment_attachment(owner, repo, id, attachment_id, edit_attachment_options=edit_attachment_options)
         print("The response of IssueApi->issue_edit_issue_comment_attachment:\n")
         pprint(api_response)
     except Exception as e:
@@ -3843,7 +4104,7 @@ Name | Type | Description  | Notes
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the comment | 
  **attachment_id** | **int**| id of the attachment to edit | 
- **body** | [**EditAttachmentOptions**](EditAttachmentOptions.md)|  | [optional] 
+ **edit_attachment_options** | [**EditAttachmentOptions**](EditAttachmentOptions.md)|  | [optional] 
 
 ### Return type
 
@@ -3870,7 +4131,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_issue_deadline**
-> IssueDeadline issue_edit_issue_deadline(owner, repo, index, body=body)
+> IssueDeadline issue_edit_issue_deadline(owner, repo, index, edit_deadline_option=edit_deadline_option)
 
 Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken into account, and time of day ignored.
 
@@ -3951,11 +4212,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue to create or update a deadline on
-    body = gitea_async.EditDeadlineOption() # EditDeadlineOption |  (optional)
+    edit_deadline_option = gitea_async.EditDeadlineOption() # EditDeadlineOption |  (optional)
 
     try:
         # Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken into account, and time of day ignored.
-        api_response = await api_instance.issue_edit_issue_deadline(owner, repo, index, body=body)
+        api_response = await api_instance.issue_edit_issue_deadline(owner, repo, index, edit_deadline_option=edit_deadline_option)
         print("The response of IssueApi->issue_edit_issue_deadline:\n")
         pprint(api_response)
     except Exception as e:
@@ -3972,7 +4233,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue to create or update a deadline on | 
- **body** | [**EditDeadlineOption**](EditDeadlineOption.md)|  | [optional] 
+ **edit_deadline_option** | [**EditDeadlineOption**](EditDeadlineOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3998,7 +4259,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_label**
-> Label issue_edit_label(owner, repo, id, body=body)
+> Label issue_edit_label(owner, repo, id, edit_label_option=edit_label_option)
 
 Update a label
 
@@ -4079,11 +4340,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the label to edit
-    body = gitea_async.EditLabelOption() # EditLabelOption |  (optional)
+    edit_label_option = gitea_async.EditLabelOption() # EditLabelOption |  (optional)
 
     try:
         # Update a label
-        api_response = await api_instance.issue_edit_label(owner, repo, id, body=body)
+        api_response = await api_instance.issue_edit_label(owner, repo, id, edit_label_option=edit_label_option)
         print("The response of IssueApi->issue_edit_label:\n")
         pprint(api_response)
     except Exception as e:
@@ -4100,7 +4361,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the label to edit | 
- **body** | [**EditLabelOption**](EditLabelOption.md)|  | [optional] 
+ **edit_label_option** | [**EditLabelOption**](EditLabelOption.md)|  | [optional] 
 
 ### Return type
 
@@ -4126,7 +4387,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_edit_milestone**
-> Milestone issue_edit_milestone(owner, repo, id, body=body)
+> Milestone issue_edit_milestone(owner, repo, id, edit_milestone_option=edit_milestone_option)
 
 Update a milestone
 
@@ -4207,11 +4468,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 'id_example' # str | the milestone to edit, identified by ID and if not available by name
-    body = gitea_async.EditMilestoneOption() # EditMilestoneOption |  (optional)
+    edit_milestone_option = gitea_async.EditMilestoneOption() # EditMilestoneOption |  (optional)
 
     try:
         # Update a milestone
-        api_response = await api_instance.issue_edit_milestone(owner, repo, id, body=body)
+        api_response = await api_instance.issue_edit_milestone(owner, repo, id, edit_milestone_option=edit_milestone_option)
         print("The response of IssueApi->issue_edit_milestone:\n")
         pprint(api_response)
     except Exception as e:
@@ -4228,7 +4489,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **str**| the milestone to edit, identified by ID and if not available by name | 
- **body** | [**EditMilestoneOption**](EditMilestoneOption.md)|  | [optional] 
+ **edit_milestone_option** | [**EditMilestoneOption**](EditMilestoneOption.md)|  | [optional] 
 
 ### Return type
 
@@ -6677,7 +6938,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_lock_issue**
-> issue_lock_issue(owner, repo, index, body=body)
+> issue_lock_issue(owner, repo, index, lock_issue_option=lock_issue_option)
 
 Lock an issue
 
@@ -6757,11 +7018,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    body = gitea_async.LockIssueOption() # LockIssueOption |  (optional)
+    lock_issue_option = gitea_async.LockIssueOption() # LockIssueOption |  (optional)
 
     try:
         # Lock an issue
-        await api_instance.issue_lock_issue(owner, repo, index, body=body)
+        await api_instance.issue_lock_issue(owner, repo, index, lock_issue_option=lock_issue_option)
     except Exception as e:
         print("Exception when calling IssueApi->issue_lock_issue: %s\n" % e)
 ```
@@ -6776,7 +7037,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **body** | [**LockIssueOption**](LockIssueOption.md)|  | [optional] 
+ **lock_issue_option** | [**LockIssueOption**](LockIssueOption.md)|  | [optional] 
 
 ### Return type
 
@@ -6802,7 +7063,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_post_comment_reaction**
-> Reaction issue_post_comment_reaction(owner, repo, id, content=content)
+> Reaction issue_post_comment_reaction(owner, repo, id, edit_reaction_option=edit_reaction_option)
 
 Add a reaction to a comment of an issue
 
@@ -6883,11 +7144,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     id = 56 # int | id of the comment to edit
-    content = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
+    edit_reaction_option = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
 
     try:
         # Add a reaction to a comment of an issue
-        api_response = await api_instance.issue_post_comment_reaction(owner, repo, id, content=content)
+        api_response = await api_instance.issue_post_comment_reaction(owner, repo, id, edit_reaction_option=edit_reaction_option)
         print("The response of IssueApi->issue_post_comment_reaction:\n")
         pprint(api_response)
     except Exception as e:
@@ -6904,7 +7165,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **id** | **int**| id of the comment to edit | 
- **content** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
+ **edit_reaction_option** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
 
 ### Return type
 
@@ -6931,7 +7192,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_post_issue_reaction**
-> Reaction issue_post_issue_reaction(owner, repo, index, content=content)
+> Reaction issue_post_issue_reaction(owner, repo, index, edit_reaction_option=edit_reaction_option)
 
 Add a reaction to an issue
 
@@ -7012,11 +7273,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    content = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
+    edit_reaction_option = gitea_async.EditReactionOption() # EditReactionOption |  (optional)
 
     try:
         # Add a reaction to an issue
-        api_response = await api_instance.issue_post_issue_reaction(owner, repo, index, content=content)
+        api_response = await api_instance.issue_post_issue_reaction(owner, repo, index, edit_reaction_option=edit_reaction_option)
         print("The response of IssueApi->issue_post_issue_reaction:\n")
         pprint(api_response)
     except Exception as e:
@@ -7033,7 +7294,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **content** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
+ **edit_reaction_option** | [**EditReactionOption**](EditReactionOption.md)|  | [optional] 
 
 ### Return type
 
@@ -7059,8 +7320,137 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **issue_remove_assignees**
+> Issue issue_remove_assignees(owner, repo, index, issue_assignees_option)
+
+Remove assignees from an issue
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.issue import Issue
+from gitea_async.models.issue_assignees_option import IssueAssigneesOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.IssueApi(api_client)
+    owner = 'owner_example' # str | owner of the repo
+    repo = 'repo_example' # str | name of the repo
+    index = 56 # int | index of the issue
+    issue_assignees_option = gitea_async.IssueAssigneesOption() # IssueAssigneesOption | 
+
+    try:
+        # Remove assignees from an issue
+        api_response = await api_instance.issue_remove_assignees(owner, repo, index, issue_assignees_option)
+        print("The response of IssueApi->issue_remove_assignees:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling IssueApi->issue_remove_assignees: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **owner** | **str**| owner of the repo | 
+ **repo** | **str**| name of the repo | 
+ **index** | **int**| index of the issue | 
+ **issue_assignees_option** | [**IssueAssigneesOption**](IssueAssigneesOption.md)|  | 
+
+### Return type
+
+[**Issue**](Issue.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Issue |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **issue_remove_issue_blocking**
-> Issue issue_remove_issue_blocking(owner, repo, index, body=body)
+> Issue issue_remove_issue_blocking(owner, repo, index, issue_meta=issue_meta)
 
 Unblock the issue given in the body by the issue in path
 
@@ -7141,11 +7531,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 'index_example' # str | index of the issue
-    body = gitea_async.IssueMeta() # IssueMeta |  (optional)
+    issue_meta = gitea_async.IssueMeta() # IssueMeta |  (optional)
 
     try:
         # Unblock the issue given in the body by the issue in path
-        api_response = await api_instance.issue_remove_issue_blocking(owner, repo, index, body=body)
+        api_response = await api_instance.issue_remove_issue_blocking(owner, repo, index, issue_meta=issue_meta)
         print("The response of IssueApi->issue_remove_issue_blocking:\n")
         pprint(api_response)
     except Exception as e:
@@ -7162,7 +7552,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **str**| index of the issue | 
- **body** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
+ **issue_meta** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
 
 ### Return type
 
@@ -7187,7 +7577,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_remove_issue_dependencies**
-> Issue issue_remove_issue_dependencies(owner, repo, index, body=body)
+> Issue issue_remove_issue_dependencies(owner, repo, index, issue_meta=issue_meta)
 
 Remove an issue dependency
 
@@ -7268,11 +7658,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 'index_example' # str | index of the issue
-    body = gitea_async.IssueMeta() # IssueMeta |  (optional)
+    issue_meta = gitea_async.IssueMeta() # IssueMeta |  (optional)
 
     try:
         # Remove an issue dependency
-        api_response = await api_instance.issue_remove_issue_dependencies(owner, repo, index, body=body)
+        api_response = await api_instance.issue_remove_issue_dependencies(owner, repo, index, issue_meta=issue_meta)
         print("The response of IssueApi->issue_remove_issue_dependencies:\n")
         pprint(api_response)
     except Exception as e:
@@ -7289,7 +7679,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **str**| index of the issue | 
- **body** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
+ **issue_meta** | [**IssueMeta**](IssueMeta.md)|  | [optional] 
 
 ### Return type
 
@@ -7436,11 +7826,12 @@ void (empty response body)
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **issue_replace_labels**
-> List[Label] issue_replace_labels(owner, repo, index, body=body)
+> List[Label] issue_replace_labels(owner, repo, index, issue_labels_option=issue_labels_option)
 
 Replace an issue's labels
 
@@ -7521,11 +7912,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     owner = 'owner_example' # str | owner of the repo
     repo = 'repo_example' # str | name of the repo
     index = 56 # int | index of the issue
-    body = gitea_async.IssueLabelsOption() # IssueLabelsOption |  (optional)
+    issue_labels_option = gitea_async.IssueLabelsOption() # IssueLabelsOption |  (optional)
 
     try:
         # Replace an issue's labels
-        api_response = await api_instance.issue_replace_labels(owner, repo, index, body=body)
+        api_response = await api_instance.issue_replace_labels(owner, repo, index, issue_labels_option=issue_labels_option)
         print("The response of IssueApi->issue_replace_labels:\n")
         pprint(api_response)
     except Exception as e:
@@ -7542,7 +7933,7 @@ Name | Type | Description  | Notes
  **owner** | **str**| owner of the repo | 
  **repo** | **str**| name of the repo | 
  **index** | **int**| index of the issue | 
- **body** | [**IssueLabelsOption**](IssueLabelsOption.md)|  | [optional] 
+ **issue_labels_option** | [**IssueLabelsOption**](IssueLabelsOption.md)|  | [optional] 
 
 ### Return type
 
@@ -7564,6 +7955,7 @@ Name | Type | Description  | Notes
 **200** | LabelList |  -  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -7768,7 +8160,7 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.IssueApi(api_client)
-    state = open # str | State of the issue (optional) (default to open)
+    state = 'open' # str | State of the issue (optional) (default to 'open')
     labels = 'labels_example' # str | Comma-separated list of label names. Fetch only issues that have any of these labels. Non existent labels are discarded. (optional)
     milestones = 'milestones_example' # str | Comma-separated list of milestone names. Fetch only issues that have any of these milestones. Non existent milestones are discarded. (optional)
     q = 'q_example' # str | Search string (optional)
@@ -7802,7 +8194,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **state** | **str**| State of the issue | [optional] [default to open]
+ **state** | **str**| State of the issue | [optional] [default to &#39;open&#39;]
  **labels** | **str**| Comma-separated list of label names. Fetch only issues that have any of these labels. Non existent labels are discarded. | [optional] 
  **milestones** | **str**| Comma-separated list of milestone names. Fetch only issues that have any of these milestones. Non existent milestones are discarded. | [optional] 
  **q** | **str**| Search string | [optional] 

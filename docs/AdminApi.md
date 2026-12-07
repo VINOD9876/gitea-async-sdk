@@ -25,6 +25,7 @@ Method | HTTP request | Description
 [**admin_get_all_orgs**](AdminApi.md#admin_get_all_orgs) | **GET** /admin/orgs | List all organizations
 [**admin_get_hook**](AdminApi.md#admin_get_hook) | **GET** /admin/hooks/{id} | Get a hook
 [**admin_list_hooks**](AdminApi.md#admin_list_hooks) | **GET** /admin/hooks | List system&#39;s webhooks
+[**admin_list_packages**](AdminApi.md#admin_list_packages) | **GET** /admin/packages | List all packages
 [**admin_list_user_badges**](AdminApi.md#admin_list_user_badges) | **GET** /admin/users/{username}/badges | List a user&#39;s badges
 [**admin_rename_user**](AdminApi.md#admin_rename_user) | **POST** /admin/users/{username}/rename | Rename a user
 [**admin_search_emails**](AdminApi.md#admin_search_emails) | **GET** /admin/emails/search | Search all emails
@@ -39,7 +40,7 @@ Method | HTTP request | Description
 
 
 # **admin_add_user_badges**
-> admin_add_user_badges(username, body=body)
+> admin_add_user_badges(username, user_badge_option=user_badge_option)
 
 Add a badge to a user
 
@@ -117,11 +118,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user to whom a badge is to be added
-    body = gitea_async.UserBadgeOption() # UserBadgeOption |  (optional)
+    user_badge_option = gitea_async.UserBadgeOption() # UserBadgeOption |  (optional)
 
     try:
         # Add a badge to a user
-        await api_instance.admin_add_user_badges(username, body=body)
+        await api_instance.admin_add_user_badges(username, user_badge_option=user_badge_option)
     except Exception as e:
         print("Exception when calling AdminApi->admin_add_user_badges: %s\n" % e)
 ```
@@ -134,7 +135,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user to whom a badge is to be added | 
- **body** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional] 
+ **user_badge_option** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional] 
 
 ### Return type
 
@@ -279,7 +280,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_create_hook**
-> Hook admin_create_hook(body)
+> Hook admin_create_hook(create_hook_option)
 
 Create a hook
 
@@ -357,11 +358,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
-    body = gitea_async.CreateHookOption() # CreateHookOption | 
+    create_hook_option = gitea_async.CreateHookOption() # CreateHookOption | 
 
     try:
         # Create a hook
-        api_response = await api_instance.admin_create_hook(body)
+        api_response = await api_instance.admin_create_hook(create_hook_option)
         print("The response of AdminApi->admin_create_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -375,7 +376,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateHookOption**](CreateHookOption.md)|  | 
+ **create_hook_option** | [**CreateHookOption**](CreateHookOption.md)|  | 
 
 ### Return type
 
@@ -399,7 +400,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_create_org**
-> Organization admin_create_org(username, organization)
+> Organization admin_create_org(username, create_org_option)
 
 Create an organization
 
@@ -478,11 +479,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user who will own the created organization
-    organization = gitea_async.CreateOrgOption() # CreateOrgOption | 
+    create_org_option = gitea_async.CreateOrgOption() # CreateOrgOption | 
 
     try:
         # Create an organization
-        api_response = await api_instance.admin_create_org(username, organization)
+        api_response = await api_instance.admin_create_org(username, create_org_option)
         print("The response of AdminApi->admin_create_org:\n")
         pprint(api_response)
     except Exception as e:
@@ -497,7 +498,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user who will own the created organization | 
- **organization** | [**CreateOrgOption**](CreateOrgOption.md)|  | 
+ **create_org_option** | [**CreateOrgOption**](CreateOrgOption.md)|  | 
 
 ### Return type
 
@@ -523,7 +524,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_create_public_key**
-> PublicKey admin_create_public_key(username, key=key)
+> PublicKey admin_create_public_key(username, create_key_option=create_key_option)
 
 Add a public key on behalf of a user
 
@@ -602,11 +603,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user who is to receive a public key
-    key = gitea_async.CreateKeyOption() # CreateKeyOption |  (optional)
+    create_key_option = gitea_async.CreateKeyOption() # CreateKeyOption |  (optional)
 
     try:
         # Add a public key on behalf of a user
-        api_response = await api_instance.admin_create_public_key(username, key=key)
+        api_response = await api_instance.admin_create_public_key(username, create_key_option=create_key_option)
         print("The response of AdminApi->admin_create_public_key:\n")
         pprint(api_response)
     except Exception as e:
@@ -621,7 +622,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user who is to receive a public key | 
- **key** | [**CreateKeyOption**](CreateKeyOption.md)|  | [optional] 
+ **create_key_option** | [**CreateKeyOption**](CreateKeyOption.md)|  | [optional] 
 
 ### Return type
 
@@ -647,7 +648,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_create_repo**
-> Repository admin_create_repo(username, repository)
+> Repository admin_create_repo(username, create_repo_option)
 
 Create a repository on behalf of a user
 
@@ -726,11 +727,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user who will own the created repository
-    repository = gitea_async.CreateRepoOption() # CreateRepoOption | 
+    create_repo_option = gitea_async.CreateRepoOption() # CreateRepoOption | 
 
     try:
         # Create a repository on behalf of a user
-        api_response = await api_instance.admin_create_repo(username, repository)
+        api_response = await api_instance.admin_create_repo(username, create_repo_option)
         print("The response of AdminApi->admin_create_repo:\n")
         pprint(api_response)
     except Exception as e:
@@ -745,7 +746,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user who will own the created repository | 
- **repository** | [**CreateRepoOption**](CreateRepoOption.md)|  | 
+ **create_repo_option** | [**CreateRepoOption**](CreateRepoOption.md)|  | 
 
 ### Return type
 
@@ -886,7 +887,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_create_user**
-> User admin_create_user(body=body)
+> User admin_create_user(create_user_option=create_user_option)
 
 Create a user
 
@@ -964,11 +965,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
-    body = gitea_async.CreateUserOption() # CreateUserOption |  (optional)
+    create_user_option = gitea_async.CreateUserOption() # CreateUserOption |  (optional)
 
     try:
         # Create a user
-        api_response = await api_instance.admin_create_user(body=body)
+        api_response = await api_instance.admin_create_user(create_user_option=create_user_option)
         print("The response of AdminApi->admin_create_user:\n")
         pprint(api_response)
     except Exception as e:
@@ -982,7 +983,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateUserOption**](CreateUserOption.md)|  | [optional] 
+ **create_user_option** | [**CreateUserOption**](CreateUserOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1004,6 +1005,7 @@ Name | Type | Description  | Notes
 **201** | User |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1604,7 +1606,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_delete_user_badges**
-> admin_delete_user_badges(username, body=body)
+> admin_delete_user_badges(username, user_badge_option=user_badge_option)
 
 Remove a badge from a user
 
@@ -1682,11 +1684,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user whose badge is to be deleted
-    body = gitea_async.UserBadgeOption() # UserBadgeOption |  (optional)
+    user_badge_option = gitea_async.UserBadgeOption() # UserBadgeOption |  (optional)
 
     try:
         # Remove a badge from a user
-        await api_instance.admin_delete_user_badges(username, body=body)
+        await api_instance.admin_delete_user_badges(username, user_badge_option=user_badge_option)
     except Exception as e:
         print("Exception when calling AdminApi->admin_delete_user_badges: %s\n" % e)
 ```
@@ -1699,7 +1701,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user whose badge is to be deleted | 
- **body** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional] 
+ **user_badge_option** | [**UserBadgeOption**](UserBadgeOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1845,7 +1847,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_edit_hook**
-> Hook admin_edit_hook(id, body=body)
+> Hook admin_edit_hook(id, edit_hook_option=edit_hook_option)
 
 Update a hook
 
@@ -1924,11 +1926,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     id = 56 # int | id of the hook to update
-    body = gitea_async.EditHookOption() # EditHookOption |  (optional)
+    edit_hook_option = gitea_async.EditHookOption() # EditHookOption |  (optional)
 
     try:
         # Update a hook
-        api_response = await api_instance.admin_edit_hook(id, body=body)
+        api_response = await api_instance.admin_edit_hook(id, edit_hook_option=edit_hook_option)
         print("The response of AdminApi->admin_edit_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -1943,7 +1945,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| id of the hook to update | 
- **body** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
+ **edit_hook_option** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1967,7 +1969,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_edit_user**
-> User admin_edit_user(username, body=body)
+> User admin_edit_user(username, edit_user_option=edit_user_option)
 
 Edit an existing user
 
@@ -2046,11 +2048,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | username of the user whose data is to be edited
-    body = gitea_async.EditUserOption() # EditUserOption |  (optional)
+    edit_user_option = gitea_async.EditUserOption() # EditUserOption |  (optional)
 
     try:
         # Edit an existing user
-        api_response = await api_instance.admin_edit_user(username, body=body)
+        api_response = await api_instance.admin_edit_user(username, edit_user_option=edit_user_option)
         print("The response of AdminApi->admin_edit_user:\n")
         pprint(api_response)
     except Exception as e:
@@ -2065,7 +2067,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user whose data is to be edited | 
- **body** | [**EditUserOption**](EditUserOption.md)|  | [optional] 
+ **edit_user_option** | [**EditUserOption**](EditUserOption.md)|  | [optional] 
 
 ### Return type
 
@@ -2087,6 +2089,7 @@ Name | Type | Description  | Notes
 **200** | User |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -2534,7 +2537,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.AdminApi(api_client)
     page = 56 # int | page number of results to return (1-based) (optional)
     limit = 56 # int | page size of results (optional)
-    type = system # str | system, default or both kinds of webhooks (optional) (default to system)
+    type = 'system' # str | system, default or both kinds of webhooks (optional) (default to 'system')
 
     try:
         # List system's webhooks
@@ -2554,7 +2557,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
- **type** | **str**| system, default or both kinds of webhooks | [optional] [default to system]
+ **type** | **str**| system, default or both kinds of webhooks | [optional] [default to &#39;system&#39;]
 
 ### Return type
 
@@ -2574,6 +2577,132 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | HookList |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **admin_list_packages**
+> List[Package] admin_list_packages(page=page, limit=limit, type=type, q=q)
+
+List all packages
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.package import Package
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.AdminApi(api_client)
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+    type = 'type_example' # str | package type filter (optional)
+    q = 'q_example' # str | name filter (optional)
+
+    try:
+        # List all packages
+        api_response = await api_instance.admin_list_packages(page=page, limit=limit, type=type, q=q)
+        print("The response of AdminApi->admin_list_packages:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AdminApi->admin_list_packages: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+ **type** | **str**| package type filter | [optional] 
+ **q** | **str**| name filter | [optional] 
+
+### Return type
+
+[**List[Package]**](Package.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | PackageList |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -2698,7 +2827,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_rename_user**
-> admin_rename_user(username, body)
+> admin_rename_user(username, rename_user_option)
 
 Rename a user
 
@@ -2776,11 +2905,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     username = 'username_example' # str | current username of the user
-    body = gitea_async.RenameUserOption() # RenameUserOption | 
+    rename_user_option = gitea_async.RenameUserOption() # RenameUserOption | 
 
     try:
         # Rename a user
-        await api_instance.admin_rename_user(username, body)
+        await api_instance.admin_rename_user(username, rename_user_option)
     except Exception as e:
         print("Exception when calling AdminApi->admin_rename_user: %s\n" % e)
 ```
@@ -2793,7 +2922,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| current username of the user | 
- **body** | [**RenameUserOption**](RenameUserOption.md)|  | 
+ **rename_user_option** | [**RenameUserOption**](RenameUserOption.md)|  | 
 
 ### Return type
 
@@ -3088,7 +3217,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **admin_unadopted_list**
-> List[str] admin_unadopted_list(page=page, limit=limit, pattern=pattern)
+> List[str] admin_unadopted_list(page=page, limit=limit, query=query)
 
 List unadopted repositories
 
@@ -3166,11 +3295,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.AdminApi(api_client)
     page = 56 # int | page number of results to return (1-based) (optional)
     limit = 56 # int | page size of results (optional)
-    pattern = 'pattern_example' # str | pattern of repositories to search for (optional)
+    query = 'query_example' # str | glob pattern of repositories to search for, in the form owner or owner/repo (optional)
 
     try:
         # List unadopted repositories
-        api_response = await api_instance.admin_unadopted_list(page=page, limit=limit, pattern=pattern)
+        api_response = await api_instance.admin_unadopted_list(page=page, limit=limit, query=query)
         print("The response of AdminApi->admin_unadopted_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -3186,7 +3315,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
- **pattern** | **str**| pattern of repositories to search for | [optional] 
+ **query** | **str**| glob pattern of repositories to search for, in the form owner or owner/repo | [optional] 
 
 ### Return type
 
@@ -3571,7 +3700,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_admin_workflow_jobs**
-> ActionWorkflowJobsResponse list_admin_workflow_jobs(status=status, page=page, limit=limit)
+> ActionWorkflowJobsResponse list_admin_workflow_jobs(status=status, page=page, limit=limit, sort=sort, order=order)
 
 Lists all jobs
 
@@ -3648,13 +3777,15 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
     limit = 56 # int | page size of results (optional)
+    sort = 'sort_example' # str | sort jobs by attribute. Supported values are \"id\". Default is \"id\" (optional)
+    order = 'order_example' # str | sort order, either \"asc\" (ascending) or \"desc\" (descending). Default is \"asc\" (optional)
 
     try:
         # Lists all jobs
-        api_response = await api_instance.list_admin_workflow_jobs(status=status, page=page, limit=limit)
+        api_response = await api_instance.list_admin_workflow_jobs(status=status, page=page, limit=limit, sort=sort, order=order)
         print("The response of AdminApi->list_admin_workflow_jobs:\n")
         pprint(api_response)
     except Exception as e:
@@ -3668,9 +3799,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
+ **sort** | **str**| sort jobs by attribute. Supported values are \&quot;id\&quot;. Default is \&quot;id\&quot; | [optional] 
+ **order** | **str**| sort order, either \&quot;asc\&quot; (ascending) or \&quot;desc\&quot; (descending). Default is \&quot;asc\&quot; | [optional] 
 
 ### Return type
 
@@ -3692,6 +3825,7 @@ Name | Type | Description  | Notes
 **200** | WorkflowJobsList |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3775,7 +3909,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.AdminApi(api_client)
     event = 'event_example' # str | workflow event name (optional)
     branch = 'branch_example' # str | workflow branch (optional)
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     actor = 'actor_example' # str | triggered by user (optional)
     head_sha = 'head_sha_example' # str | triggering sha of the workflow run (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
@@ -3799,7 +3933,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event** | **str**| workflow event name | [optional] 
  **branch** | **str**| workflow branch | [optional] 
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **actor** | **str**| triggered by user | [optional] 
  **head_sha** | **str**| triggering sha of the workflow run | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
@@ -3829,7 +3963,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_admin_runner**
-> ActionRunner update_admin_runner(runner_id, body=body)
+> ActionRunner update_admin_runner(runner_id, edit_action_runner_option=edit_action_runner_option)
 
 Update a global runner
 
@@ -3908,11 +4042,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.AdminApi(api_client)
     runner_id = 'runner_id_example' # str | id of the runner
-    body = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
+    edit_action_runner_option = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
 
     try:
         # Update a global runner
-        api_response = await api_instance.update_admin_runner(runner_id, body=body)
+        api_response = await api_instance.update_admin_runner(runner_id, edit_action_runner_option=edit_action_runner_option)
         print("The response of AdminApi->update_admin_runner:\n")
         pprint(api_response)
     except Exception as e:
@@ -3927,7 +4061,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runner_id** | **str**| id of the runner | 
- **body** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
+ **edit_action_runner_option** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
 
 ### Return type
 

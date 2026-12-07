@@ -27,27 +27,43 @@ Method | HTTP request | Description
 [**user_check_user_block**](UserApi.md#user_check_user_block) | **GET** /user/blocks/{username} | Check if a user is blocked by the authenticated user
 [**user_create_hook**](UserApi.md#user_create_hook) | **POST** /user/hooks | Create a hook
 [**user_create_o_auth2_application**](UserApi.md#user_create_o_auth2_application) | **POST** /user/applications/oauth2 | creates a new OAuth2 application
-[**user_create_runner_registration_token**](UserApi.md#user_create_runner_registration_token) | **POST** /user/actions/runners/registration-token | Get an user&#39;s actions runner registration token
+[**user_create_runner_registration_token**](UserApi.md#user_create_runner_registration_token) | **POST** /user/actions/runners/registration-token | Get a user&#39;s actions runner registration token
 [**user_create_token**](UserApi.md#user_create_token) | **POST** /users/{username}/tokens | Create an access token
+[**user_current_add_issue_to_project_column**](UserApi.md#user_current_add_issue_to_project_column) | **POST** /user/projects/{id}/columns/{column_id}/issues/{issue_id} | Add an issue to a project column
 [**user_current_check_following**](UserApi.md#user_current_check_following) | **GET** /user/following/{username} | Check whether a user is followed by the authenticated user
 [**user_current_check_starring**](UserApi.md#user_current_check_starring) | **GET** /user/starred/{owner}/{repo} | Whether the authenticated is starring the repo
+[**user_current_create_project**](UserApi.md#user_current_create_project) | **POST** /user/projects | Create a project owned by the authenticated user
+[**user_current_create_project_column**](UserApi.md#user_current_create_project_column) | **POST** /user/projects/{id}/columns | Create a column in a project
 [**user_current_delete_follow**](UserApi.md#user_current_delete_follow) | **DELETE** /user/following/{username} | Unfollow a user
 [**user_current_delete_gpg_key**](UserApi.md#user_current_delete_gpg_key) | **DELETE** /user/gpg_keys/{id} | Remove a GPG key
 [**user_current_delete_key**](UserApi.md#user_current_delete_key) | **DELETE** /user/keys/{id} | Delete a public key
+[**user_current_delete_project**](UserApi.md#user_current_delete_project) | **DELETE** /user/projects/{id} | Delete a project
+[**user_current_delete_project_column**](UserApi.md#user_current_delete_project_column) | **DELETE** /user/projects/{id}/columns/{column_id} | Delete a project column
 [**user_current_delete_star**](UserApi.md#user_current_delete_star) | **DELETE** /user/starred/{owner}/{repo} | Unstar the given repo
+[**user_current_edit_project**](UserApi.md#user_current_edit_project) | **PATCH** /user/projects/{id} | Edit a project
+[**user_current_edit_project_column**](UserApi.md#user_current_edit_project_column) | **PATCH** /user/projects/{id}/columns/{column_id} | Edit a project column
 [**user_current_get_gpg_key**](UserApi.md#user_current_get_gpg_key) | **GET** /user/gpg_keys/{id} | Get a GPG key
 [**user_current_get_key**](UserApi.md#user_current_get_key) | **GET** /user/keys/{id} | Get a public key
+[**user_current_get_project**](UserApi.md#user_current_get_project) | **GET** /user/projects/{id} | Get a project
+[**user_current_get_project_column**](UserApi.md#user_current_get_project_column) | **GET** /user/projects/{id}/columns/{column_id} | Get a project column
 [**user_current_list_followers**](UserApi.md#user_current_list_followers) | **GET** /user/followers | List the authenticated user&#39;s followers
 [**user_current_list_following**](UserApi.md#user_current_list_following) | **GET** /user/following | List the users that the authenticated user is following
 [**user_current_list_gpg_keys**](UserApi.md#user_current_list_gpg_keys) | **GET** /user/gpg_keys | List the authenticated user&#39;s GPG keys
 [**user_current_list_keys**](UserApi.md#user_current_list_keys) | **GET** /user/keys | List the authenticated user&#39;s public keys
+[**user_current_list_project_column_issues**](UserApi.md#user_current_list_project_column_issues) | **GET** /user/projects/{id}/columns/{column_id}/issues | List the issues in a project column
+[**user_current_list_project_columns**](UserApi.md#user_current_list_project_columns) | **GET** /user/projects/{id}/columns | List a project&#39;s columns
+[**user_current_list_projects**](UserApi.md#user_current_list_projects) | **GET** /user/projects | List your projects
 [**user_current_list_repos**](UserApi.md#user_current_list_repos) | **GET** /user/repos | List the repos that the authenticated user owns
 [**user_current_list_starred**](UserApi.md#user_current_list_starred) | **GET** /user/starred | The repos that the authenticated user has starred
 [**user_current_list_subscriptions**](UserApi.md#user_current_list_subscriptions) | **GET** /user/subscriptions | List repositories watched by the authenticated user
+[**user_current_move_project_columns**](UserApi.md#user_current_move_project_columns) | **POST** /user/projects/{id}/columns/move | Reorder a project&#39;s columns
+[**user_current_move_project_issue**](UserApi.md#user_current_move_project_issue) | **POST** /user/projects/{id}/issues/{issue_id}/move | Move an issue between a project&#39;s columns
 [**user_current_post_gpg_key**](UserApi.md#user_current_post_gpg_key) | **POST** /user/gpg_keys | Create a GPG key
 [**user_current_post_key**](UserApi.md#user_current_post_key) | **POST** /user/keys | Create a public key
 [**user_current_put_follow**](UserApi.md#user_current_put_follow) | **PUT** /user/following/{username} | Follow a user
 [**user_current_put_star**](UserApi.md#user_current_put_star) | **PUT** /user/starred/{owner}/{repo} | Star the given repo
+[**user_current_remove_issue_from_project_column**](UserApi.md#user_current_remove_issue_from_project_column) | **DELETE** /user/projects/{id}/columns/{column_id}/issues/{issue_id} | Remove an issue from a project column
+[**user_current_set_default_project_column**](UserApi.md#user_current_set_default_project_column) | **POST** /user/projects/{id}/columns/{column_id}/default | Set a project&#39;s default column
 [**user_current_tracked_times**](UserApi.md#user_current_tracked_times) | **GET** /user/times | List the current user&#39;s tracked times
 [**user_delete_access_token**](UserApi.md#user_delete_access_token) | **DELETE** /users/{username}/tokens/{token} | delete an access token
 [**user_delete_avatar**](UserApi.md#user_delete_avatar) | **DELETE** /user/avatar | Delete Avatar
@@ -71,6 +87,7 @@ Method | HTTP request | Description
 [**user_list_gpg_keys**](UserApi.md#user_list_gpg_keys) | **GET** /users/{username}/gpg_keys | List the given user&#39;s GPG keys
 [**user_list_hooks**](UserApi.md#user_list_hooks) | **GET** /user/hooks | List the authenticated user&#39;s webhooks
 [**user_list_keys**](UserApi.md#user_list_keys) | **GET** /users/{username}/keys | List the given user&#39;s public keys
+[**user_list_projects**](UserApi.md#user_list_projects) | **GET** /users/{username}/projects | List a user&#39;s projects
 [**user_list_repos**](UserApi.md#user_list_repos) | **GET** /users/{username}/repos | List the repos owned by the given user
 [**user_list_starred**](UserApi.md#user_list_starred) | **GET** /users/{username}/starred | The repos that the given user has starred
 [**user_list_subscriptions**](UserApi.md#user_list_subscriptions) | **GET** /users/{username}/subscriptions | List the repositories watched by a user
@@ -83,7 +100,7 @@ Method | HTTP request | Description
 
 
 # **create_current_user_repo**
-> Repository create_current_user_repo(body=body)
+> Repository create_current_user_repo(create_repo_option=create_repo_option)
 
 Create a repository
 
@@ -161,11 +178,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
+    create_repo_option = gitea_async.CreateRepoOption() # CreateRepoOption |  (optional)
 
     try:
         # Create a repository
-        api_response = await api_instance.create_current_user_repo(body=body)
+        api_response = await api_instance.create_current_user_repo(create_repo_option=create_repo_option)
         print("The response of UserApi->create_current_user_repo:\n")
         pprint(api_response)
     except Exception as e:
@@ -179,7 +196,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
+ **create_repo_option** | [**CreateRepoOption**](CreateRepoOption.md)|  | [optional] 
 
 ### Return type
 
@@ -206,7 +223,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create_user_variable**
-> create_user_variable(variablename, body=body)
+> create_user_variable(variablename, create_variable_option=create_variable_option)
 
 Create a user-level variable
 
@@ -284,11 +301,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     variablename = 'variablename_example' # str | name of the variable
-    body = gitea_async.CreateVariableOption() # CreateVariableOption |  (optional)
+    create_variable_option = gitea_async.CreateVariableOption() # CreateVariableOption |  (optional)
 
     try:
         # Create a user-level variable
-        await api_instance.create_user_variable(variablename, body=body)
+        await api_instance.create_user_variable(variablename, create_variable_option=create_variable_option)
     except Exception as e:
         print("Exception when calling UserApi->create_user_variable: %s\n" % e)
 ```
@@ -301,7 +318,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variablename** | **str**| name of the variable | 
- **body** | [**CreateVariableOption**](CreateVariableOption.md)|  | [optional] 
+ **create_variable_option** | [**CreateVariableOption**](CreateVariableOption.md)|  | [optional] 
 
 ### Return type
 
@@ -924,7 +941,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_user_settings**
-> List[UserSettings] get_user_settings()
+> UserSettings get_user_settings()
 
 Get user settings
 
@@ -1019,7 +1036,7 @@ This endpoint does not need any parameter.
 
 ### Return type
 
-[**List[UserSettings]**](UserSettings.md)
+[**UserSettings**](UserSettings.md)
 
 ### Authorization
 
@@ -1283,7 +1300,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_user_workflow_jobs**
-> ActionWorkflowJobsResponse get_user_workflow_jobs(status=status, page=page, limit=limit)
+> ActionWorkflowJobsResponse get_user_workflow_jobs(status=status, page=page, limit=limit, sort=sort, order=order)
 
 Get workflow jobs
 
@@ -1360,13 +1377,15 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
     limit = 56 # int | page size of results (optional)
+    sort = 'sort_example' # str | sort jobs by attribute. Supported values are \"id\". Default is \"id\" (optional)
+    order = 'order_example' # str | sort order, either \"asc\" (ascending) or \"desc\" (descending). Default is \"asc\" (optional)
 
     try:
         # Get workflow jobs
-        api_response = await api_instance.get_user_workflow_jobs(status=status, page=page, limit=limit)
+        api_response = await api_instance.get_user_workflow_jobs(status=status, page=page, limit=limit, sort=sort, order=order)
         print("The response of UserApi->get_user_workflow_jobs:\n")
         pprint(api_response)
     except Exception as e:
@@ -1380,9 +1399,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
  **limit** | **int**| page size of results | [optional] 
+ **sort** | **str**| sort jobs by attribute. Supported values are \&quot;id\&quot;. Default is \&quot;id\&quot; | [optional] 
+ **order** | **str**| sort order, either \&quot;asc\&quot; (ascending) or \&quot;desc\&quot; (descending). Default is \&quot;asc\&quot; | [optional] 
 
 ### Return type
 
@@ -1404,6 +1425,7 @@ Name | Type | Description  | Notes
 **200** | WorkflowJobsList |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1487,7 +1509,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.UserApi(api_client)
     event = 'event_example' # str | workflow event name (optional)
     branch = 'branch_example' # str | workflow branch (optional)
-    status = 'status_example' # str | workflow status (pending, queued, in_progress, failure, success, skipped) (optional)
+    status = 'status_example' # str | workflow status (requested, pending, queued, in_progress, failure, success, skipped) (optional)
     actor = 'actor_example' # str | triggered by user (optional)
     head_sha = 'head_sha_example' # str | triggering sha of the workflow run (optional)
     page = 56 # int | page number of results to return (1-based) (optional)
@@ -1511,7 +1533,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **event** | **str**| workflow event name | [optional] 
  **branch** | **str**| workflow branch | [optional] 
- **status** | **str**| workflow status (pending, queued, in_progress, failure, success, skipped) | [optional] 
+ **status** | **str**| workflow status (requested, pending, queued, in_progress, failure, success, skipped) | [optional] 
  **actor** | **str**| triggered by user | [optional] 
  **head_sha** | **str**| triggering sha of the workflow run | [optional] 
  **page** | **int**| page number of results to return (1-based) | [optional] 
@@ -1644,19 +1666,21 @@ This endpoint does not need any parameter.
 ### HTTP request headers
 
  - **Content-Type**: Not defined
- - **Accept**: text/plain
+ - **Accept**: application/json
 
 ### HTTP response details
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | APIString is a string response |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_user_runner**
-> ActionRunner update_user_runner(runner_id, body=body)
+> ActionRunner update_user_runner(runner_id, edit_action_runner_option=edit_action_runner_option)
 
 Update a user-level runner
 
@@ -1735,11 +1759,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     runner_id = 'runner_id_example' # str | id of the runner
-    body = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
+    edit_action_runner_option = gitea_async.EditActionRunnerOption() # EditActionRunnerOption |  (optional)
 
     try:
         # Update a user-level runner
-        api_response = await api_instance.update_user_runner(runner_id, body=body)
+        api_response = await api_instance.update_user_runner(runner_id, edit_action_runner_option=edit_action_runner_option)
         print("The response of UserApi->update_user_runner:\n")
         pprint(api_response)
     except Exception as e:
@@ -1754,7 +1778,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **runner_id** | **str**| id of the runner | 
- **body** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
+ **edit_action_runner_option** | [**EditActionRunnerOption**](EditActionRunnerOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1781,7 +1805,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_user_secret**
-> update_user_secret(secretname, body=body)
+> update_user_secret(secretname, create_or_update_secret_option=create_or_update_secret_option)
 
 Create or Update a secret value in a user scope
 
@@ -1859,11 +1883,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     secretname = 'secretname_example' # str | name of the secret
-    body = gitea_async.CreateOrUpdateSecretOption() # CreateOrUpdateSecretOption |  (optional)
+    create_or_update_secret_option = gitea_async.CreateOrUpdateSecretOption() # CreateOrUpdateSecretOption |  (optional)
 
     try:
         # Create or Update a secret value in a user scope
-        await api_instance.update_user_secret(secretname, body=body)
+        await api_instance.update_user_secret(secretname, create_or_update_secret_option=create_or_update_secret_option)
     except Exception as e:
         print("Exception when calling UserApi->update_user_secret: %s\n" % e)
 ```
@@ -1876,7 +1900,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **secretname** | **str**| name of the secret | 
- **body** | [**CreateOrUpdateSecretOption**](CreateOrUpdateSecretOption.md)|  | [optional] 
+ **create_or_update_secret_option** | [**CreateOrUpdateSecretOption**](CreateOrUpdateSecretOption.md)|  | [optional] 
 
 ### Return type
 
@@ -1903,7 +1927,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_user_settings**
-> List[UserSettings] update_user_settings(body=body)
+> UserSettings update_user_settings(user_settings_options=user_settings_options)
 
 Update user settings
 
@@ -1981,11 +2005,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.UserSettingsOptions() # UserSettingsOptions |  (optional)
+    user_settings_options = gitea_async.UserSettingsOptions() # UserSettingsOptions |  (optional)
 
     try:
         # Update user settings
-        api_response = await api_instance.update_user_settings(body=body)
+        api_response = await api_instance.update_user_settings(user_settings_options=user_settings_options)
         print("The response of UserApi->update_user_settings:\n")
         pprint(api_response)
     except Exception as e:
@@ -1999,11 +2023,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**UserSettingsOptions**](UserSettingsOptions.md)|  | [optional] 
+ **user_settings_options** | [**UserSettingsOptions**](UserSettingsOptions.md)|  | [optional] 
 
 ### Return type
 
-[**List[UserSettings]**](UserSettings.md)
+[**UserSettings**](UserSettings.md)
 
 ### Authorization
 
@@ -2023,7 +2047,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **update_user_variable**
-> update_user_variable(variablename, body=body)
+> update_user_variable(variablename, update_variable_option=update_variable_option)
 
 Update a user-level variable which is created by current doer
 
@@ -2101,11 +2125,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     variablename = 'variablename_example' # str | name of the variable
-    body = gitea_async.UpdateVariableOption() # UpdateVariableOption |  (optional)
+    update_variable_option = gitea_async.UpdateVariableOption() # UpdateVariableOption |  (optional)
 
     try:
         # Update a user-level variable which is created by current doer
-        await api_instance.update_user_variable(variablename, body=body)
+        await api_instance.update_user_variable(variablename, update_variable_option=update_variable_option)
     except Exception as e:
         print("Exception when calling UserApi->update_user_variable: %s\n" % e)
 ```
@@ -2118,7 +2142,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **variablename** | **str**| name of the variable | 
- **body** | [**UpdateVariableOption**](UpdateVariableOption.md)|  | [optional] 
+ **update_variable_option** | [**UpdateVariableOption**](UpdateVariableOption.md)|  | [optional] 
 
 ### Return type
 
@@ -2145,7 +2169,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_add_email**
-> List[Email] user_add_email(body=body)
+> List[Email] user_add_email(create_email_option=create_email_option)
 
 Add email addresses
 
@@ -2223,11 +2247,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.CreateEmailOption() # CreateEmailOption |  (optional)
+    create_email_option = gitea_async.CreateEmailOption() # CreateEmailOption |  (optional)
 
     try:
         # Add email addresses
-        api_response = await api_instance.user_add_email(body=body)
+        api_response = await api_instance.user_add_email(create_email_option=create_email_option)
         print("The response of UserApi->user_add_email:\n")
         pprint(api_response)
     except Exception as e:
@@ -2241,7 +2265,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateEmailOption**](CreateEmailOption.md)|  | [optional] 
+ **create_email_option** | [**CreateEmailOption**](CreateEmailOption.md)|  | [optional] 
 
 ### Return type
 
@@ -2261,6 +2285,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | EmailList |  -  |
+**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
+**409** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -2622,7 +2648,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_create_hook**
-> Hook user_create_hook(body)
+> Hook user_create_hook(create_hook_option)
 
 Create a hook
 
@@ -2700,11 +2726,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.CreateHookOption() # CreateHookOption | 
+    create_hook_option = gitea_async.CreateHookOption() # CreateHookOption | 
 
     try:
         # Create a hook
-        api_response = await api_instance.user_create_hook(body)
+        api_response = await api_instance.user_create_hook(create_hook_option)
         print("The response of UserApi->user_create_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -2718,7 +2744,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateHookOption**](CreateHookOption.md)|  | 
+ **create_hook_option** | [**CreateHookOption**](CreateHookOption.md)|  | 
 
 ### Return type
 
@@ -2742,7 +2768,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_create_o_auth2_application**
-> OAuth2Application user_create_o_auth2_application(body)
+> OAuth2Application user_create_o_auth2_application(create_o_auth2_application_options)
 
 creates a new OAuth2 application
 
@@ -2820,11 +2846,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.CreateOAuth2ApplicationOptions() # CreateOAuth2ApplicationOptions | 
+    create_o_auth2_application_options = gitea_async.CreateOAuth2ApplicationOptions() # CreateOAuth2ApplicationOptions | 
 
     try:
         # creates a new OAuth2 application
-        api_response = await api_instance.user_create_o_auth2_application(body)
+        api_response = await api_instance.user_create_o_auth2_application(create_o_auth2_application_options)
         print("The response of UserApi->user_create_o_auth2_application:\n")
         pprint(api_response)
     except Exception as e:
@@ -2838,7 +2864,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateOAuth2ApplicationOptions**](CreateOAuth2ApplicationOptions.md)|  | 
+ **create_o_auth2_application_options** | [**CreateOAuth2ApplicationOptions**](CreateOAuth2ApplicationOptions.md)|  | 
 
 ### Return type
 
@@ -2865,7 +2891,7 @@ Name | Type | Description  | Notes
 # **user_create_runner_registration_token**
 > user_create_runner_registration_token()
 
-Get an user's actions runner registration token
+Get a user's actions runner registration token
 
 ### Example
 
@@ -2941,7 +2967,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
     api_instance = gitea_async.UserApi(api_client)
 
     try:
-        # Get an user's actions runner registration token
+        # Get a user's actions runner registration token
         await api_instance.user_create_runner_registration_token()
     except Exception as e:
         print("Exception when calling UserApi->user_create_runner_registration_token: %s\n" % e)
@@ -2975,7 +3001,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_create_token**
-> AccessToken user_create_token(username, body=body)
+> AccessToken user_create_token(username, create_access_token_option=create_access_token_option)
 
 Create an access token
 
@@ -3054,11 +3080,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     username = 'username_example' # str | username of the user whose token is to be created
-    body = gitea_async.CreateAccessTokenOption() # CreateAccessTokenOption |  (optional)
+    create_access_token_option = gitea_async.CreateAccessTokenOption() # CreateAccessTokenOption |  (optional)
 
     try:
         # Create an access token
-        api_response = await api_instance.user_create_token(username, body=body)
+        api_response = await api_instance.user_create_token(username, create_access_token_option=create_access_token_option)
         print("The response of UserApi->user_create_token:\n")
         pprint(api_response)
     except Exception as e:
@@ -3073,7 +3099,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **username** | **str**| username of the user whose token is to be created | 
- **body** | [**CreateAccessTokenOption**](CreateAccessTokenOption.md)|  | [optional] 
+ **create_access_token_option** | [**CreateAccessTokenOption**](CreateAccessTokenOption.md)|  | [optional] 
 
 ### Return type
 
@@ -3095,6 +3121,132 @@ Name | Type | Description  | Notes
 **201** | AccessToken represents an API access token. |  -  |
 **400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_add_issue_to_project_column**
+> user_current_add_issue_to_project_column(id, column_id, issue_id)
+
+Add an issue to a project column
+
+Assigns the issue to the project if it is not a member yet, then places it in the column.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+
+    try:
+        # Add an issue to a project column
+        await api_instance.user_current_add_issue_to_project_column(id, column_id, issue_id)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_add_issue_to_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3335,6 +3487,252 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **user_current_create_project**
+> Project user_current_create_project(create_project_option=create_project_option)
+
+Create a project owned by the authenticated user
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.create_project_option import CreateProjectOption
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    create_project_option = gitea_async.CreateProjectOption() # CreateProjectOption |  (optional)
+
+    try:
+        # Create a project owned by the authenticated user
+        api_response = await api_instance.user_current_create_project(create_project_option=create_project_option)
+        print("The response of UserApi->user_current_create_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_create_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **create_project_option** | [**CreateProjectOption**](CreateProjectOption.md)|  | [optional] 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Project |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_create_project_column**
+> ProjectColumn user_current_create_project_column(id, create_project_column_option=create_project_column_option)
+
+Create a column in a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.create_project_column_option import CreateProjectColumnOption
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    create_project_column_option = gitea_async.CreateProjectColumnOption() # CreateProjectColumnOption |  (optional)
+
+    try:
+        # Create a column in a project
+        api_response = await api_instance.user_current_create_project_column(id, create_project_column_option=create_project_column_option)
+        print("The response of UserApi->user_current_create_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_create_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **create_project_column_option** | [**CreateProjectColumnOption**](CreateProjectColumnOption.md)|  | [optional] 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | ProjectColumn |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **user_current_delete_follow**
 > user_current_delete_follow(username)
 
@@ -3565,6 +3963,7 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | APIEmpty is an empty response |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
@@ -3683,8 +4082,249 @@ void (empty response body)
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **204** | APIEmpty is an empty response |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
 **403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_delete_project**
+> user_current_delete_project(id)
+
+Delete a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+
+    try:
+        # Delete a project
+        await api_instance.user_current_delete_project(id)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_delete_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_delete_project_column**
+> user_current_delete_project_column(id, column_id)
+
+Delete a project column
+
+The default column cannot be deleted while it is still the column new issues land in.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Delete a project column
+        await api_instance.user_current_delete_project_column(id, column_id)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_delete_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -3808,6 +4448,257 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **user_current_edit_project**
+> Project user_current_edit_project(id, edit_project_option=edit_project_option)
+
+Edit a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.edit_project_option import EditProjectOption
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    edit_project_option = gitea_async.EditProjectOption() # EditProjectOption |  (optional)
+
+    try:
+        # Edit a project
+        api_response = await api_instance.user_current_edit_project(id, edit_project_option=edit_project_option)
+        print("The response of UserApi->user_current_edit_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_edit_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **edit_project_option** | [**EditProjectOption**](EditProjectOption.md)|  | [optional] 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Project |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_edit_project_column**
+> ProjectColumn user_current_edit_project_column(id, column_id, edit_project_column_option=edit_project_column_option)
+
+Edit a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.edit_project_column_option import EditProjectColumnOption
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    edit_project_column_option = gitea_async.EditProjectColumnOption() # EditProjectColumnOption |  (optional)
+
+    try:
+        # Edit a project column
+        api_response = await api_instance.user_current_edit_project_column(id, column_id, edit_project_column_option=edit_project_column_option)
+        print("The response of UserApi->user_current_edit_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_edit_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **edit_project_column_option** | [**EditProjectColumnOption**](EditProjectColumnOption.md)|  | [optional] 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumn |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **user_current_get_gpg_key**
 > GPGKey user_current_get_gpg_key(id)
 
@@ -3924,6 +4815,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | GPGKey |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -4044,6 +4937,250 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | PublicKey |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_get_project**
+> Project user_current_get_project(id)
+
+Get a project
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+
+    try:
+        # Get a project
+        api_response = await api_instance.user_current_get_project(id)
+        print("The response of UserApi->user_current_get_project:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_get_project: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+
+### Return type
+
+[**Project**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Project |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_get_project_column**
+> ProjectColumn user_current_get_project_column(id, column_id)
+
+Get a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Get a project column
+        api_response = await api_instance.user_current_get_project_column(id, column_id)
+        print("The response of UserApi->user_current_get_project_column:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_get_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+
+### Return type
+
+[**ProjectColumn**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumn |  -  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -4408,6 +5545,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | GPGKeyList |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4531,6 +5670,381 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | PublicKeyList |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_list_project_column_issues**
+> List[Issue] user_current_list_project_column_issues(id, column_id, page=page, limit=limit)
+
+List the issues in a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.issue import Issue
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List the issues in a project column
+        api_response = await api_instance.user_current_list_project_column_issues(id, column_id, page=page, limit=limit)
+        print("The response of UserApi->user_current_list_project_column_issues:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_list_project_column_issues: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[Issue]**](Issue.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | IssueList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_list_project_columns**
+> List[ProjectColumn] user_current_list_project_columns(id, page=page, limit=limit)
+
+List a project's columns
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project_column import ProjectColumn
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List a project's columns
+        api_response = await api_instance.user_current_list_project_columns(id, page=page, limit=limit)
+        print("The response of UserApi->user_current_list_project_columns:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_list_project_columns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[ProjectColumn]**](ProjectColumn.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectColumnList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_list_projects**
+> List[Project] user_current_list_projects(state=state, page=page, limit=limit)
+
+List your projects
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    state = 'open' # str | State of the project (open, closed, all) (optional) (default to 'open')
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List your projects
+        api_response = await api_instance.user_current_list_projects(state=state, page=page, limit=limit)
+        print("The response of UserApi->user_current_list_projects:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_list_projects: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **state** | **str**| State of the project (open, closed, all) | [optional] [default to &#39;open&#39;]
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[Project]**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectList |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -4898,8 +6412,257 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **user_current_move_project_columns**
+> user_current_move_project_columns(id, move_project_columns_option=move_project_columns_option)
+
+Reorder a project's columns
+
+Reorders every column of the project at once. The body lists all column IDs in their new order.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.move_project_columns_option import MoveProjectColumnsOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    move_project_columns_option = gitea_async.MoveProjectColumnsOption() # MoveProjectColumnsOption |  (optional)
+
+    try:
+        # Reorder a project's columns
+        await api_instance.user_current_move_project_columns(id, move_project_columns_option=move_project_columns_option)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_move_project_columns: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **move_project_columns_option** | [**MoveProjectColumnsOption**](MoveProjectColumnsOption.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_move_project_issue**
+> user_current_move_project_issue(id, issue_id, move_project_issue_option=move_project_issue_option)
+
+Move an issue between a project's columns
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.move_project_issue_option import MoveProjectIssueOption
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+    move_project_issue_option = gitea_async.MoveProjectIssueOption() # MoveProjectIssueOption |  (optional)
+
+    try:
+        # Move an issue between a project's columns
+        await api_instance.user_current_move_project_issue(id, issue_id, move_project_issue_option=move_project_issue_option)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_move_project_issue: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+ **move_project_issue_option** | [**MoveProjectIssueOption**](MoveProjectIssueOption.md)|  | [optional] 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **user_current_post_gpg_key**
-> GPGKey user_current_post_gpg_key(form=form)
+> GPGKey user_current_post_gpg_key(create_gpg_key_option=create_gpg_key_option)
 
 Create a GPG key
 
@@ -4977,11 +6740,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    form = gitea_async.CreateGPGKeyOption() # CreateGPGKeyOption |  (optional)
+    create_gpg_key_option = gitea_async.CreateGPGKeyOption() # CreateGPGKeyOption |  (optional)
 
     try:
         # Create a GPG key
-        api_response = await api_instance.user_current_post_gpg_key(form=form)
+        api_response = await api_instance.user_current_post_gpg_key(create_gpg_key_option=create_gpg_key_option)
         print("The response of UserApi->user_current_post_gpg_key:\n")
         pprint(api_response)
     except Exception as e:
@@ -4995,7 +6758,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **form** | [**CreateGPGKeyOption**](CreateGPGKeyOption.md)|  | [optional] 
+ **create_gpg_key_option** | [**CreateGPGKeyOption**](CreateGPGKeyOption.md)|  | [optional] 
 
 ### Return type
 
@@ -5015,13 +6778,15 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | GPGKey |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_current_post_key**
-> PublicKey user_current_post_key(body=body)
+> PublicKey user_current_post_key(create_key_option=create_key_option)
 
 Create a public key
 
@@ -5099,11 +6864,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.CreateKeyOption() # CreateKeyOption |  (optional)
+    create_key_option = gitea_async.CreateKeyOption() # CreateKeyOption |  (optional)
 
     try:
         # Create a public key
-        api_response = await api_instance.user_current_post_key(body=body)
+        api_response = await api_instance.user_current_post_key(create_key_option=create_key_option)
         print("The response of UserApi->user_current_post_key:\n")
         pprint(api_response)
     except Exception as e:
@@ -5117,7 +6882,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**CreateKeyOption**](CreateKeyOption.md)|  | [optional] 
+ **create_key_option** | [**CreateKeyOption**](CreateKeyOption.md)|  | [optional] 
 
 ### Return type
 
@@ -5137,6 +6902,8 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | PublicKey |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -5355,6 +7122,251 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **owner** | **str**| owner of the repo to star | 
  **repo** | **str**| name of the repo to star | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_remove_issue_from_project_column**
+> user_current_remove_issue_from_project_column(id, column_id, issue_id)
+
+Remove an issue from a project column
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+    issue_id = 56 # int | global id of the issue, not the repository-local index
+
+    try:
+        # Remove an issue from a project column
+        await api_instance.user_current_remove_issue_from_project_column(id, column_id, issue_id)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_remove_issue_from_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
+ **issue_id** | **int**| global id of the issue, not the repository-local index | 
+
+### Return type
+
+void (empty response body)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: Not defined
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**204** | APIEmpty is an empty response |  -  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
+**404** | APINotFound is a not found empty response |  -  |
+**423** | APIRepoArchivedError is an error that is raised when an archived repo should be modified |  * message -  <br>  * url -  <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **user_current_set_default_project_column**
+> user_current_set_default_project_column(id, column_id)
+
+Set a project's default column
+
+The default column is where newly assigned issues land.
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    id = 56 # int | id of the project
+    column_id = 56 # int | id of the column
+
+    try:
+        # Set a project's default column
+        await api_instance.user_current_set_default_project_column(id, column_id)
+    except Exception as e:
+        print("Exception when calling UserApi->user_current_set_default_project_column: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| id of the project | 
+ **column_id** | **int**| id of the column | 
 
 ### Return type
 
@@ -5738,7 +7750,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_delete_email**
-> user_delete_email(body=body)
+> user_delete_email(delete_email_option=delete_email_option)
 
 Delete email addresses
 
@@ -5815,11 +7827,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.DeleteEmailOption() # DeleteEmailOption |  (optional)
+    delete_email_option = gitea_async.DeleteEmailOption() # DeleteEmailOption |  (optional)
 
     try:
         # Delete email addresses
-        await api_instance.user_delete_email(body=body)
+        await api_instance.user_delete_email(delete_email_option=delete_email_option)
     except Exception as e:
         print("Exception when calling UserApi->user_delete_email: %s\n" % e)
 ```
@@ -5831,7 +7843,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**DeleteEmailOption**](DeleteEmailOption.md)|  | [optional] 
+ **delete_email_option** | [**DeleteEmailOption**](DeleteEmailOption.md)|  | [optional] 
 
 ### Return type
 
@@ -6089,7 +8101,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_edit_hook**
-> Hook user_edit_hook(id, body=body)
+> Hook user_edit_hook(id, edit_hook_option=edit_hook_option)
 
 Update a hook
 
@@ -6168,11 +8180,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     id = 56 # int | id of the hook to update
-    body = gitea_async.EditHookOption() # EditHookOption |  (optional)
+    edit_hook_option = gitea_async.EditHookOption() # EditHookOption |  (optional)
 
     try:
         # Update a hook
-        api_response = await api_instance.user_edit_hook(id, body=body)
+        api_response = await api_instance.user_edit_hook(id, edit_hook_option=edit_hook_option)
         print("The response of UserApi->user_edit_hook:\n")
         pprint(api_response)
     except Exception as e:
@@ -6187,7 +8199,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| id of the hook to update | 
- **body** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
+ **edit_hook_option** | [**EditHookOption**](EditHookOption.md)|  | [optional] 
 
 ### Return type
 
@@ -8153,6 +10165,132 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **user_list_projects**
+> List[Project] user_list_projects(username, state=state, page=page, limit=limit)
+
+List a user's projects
+
+### Example
+
+* Api Key Authentication (TOTPHeader):
+* Api Key Authentication (AuthorizationHeaderToken):
+* Api Key Authentication (SudoHeader):
+* Basic Authentication (BasicAuth):
+* Api Key Authentication (AccessToken):
+* Api Key Authentication (SudoParam):
+* Api Key Authentication (Token):
+
+```python
+import gitea_async
+from gitea_async.models.project import Project
+from gitea_async.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to /api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = gitea_async.Configuration(
+    host = "/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: TOTPHeader
+configuration.api_key['TOTPHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['TOTPHeader'] = 'Bearer'
+
+# Configure API key authorization: AuthorizationHeaderToken
+configuration.api_key['AuthorizationHeaderToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AuthorizationHeaderToken'] = 'Bearer'
+
+# Configure API key authorization: SudoHeader
+configuration.api_key['SudoHeader'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoHeader'] = 'Bearer'
+
+# Configure HTTP basic authorization: BasicAuth
+configuration = gitea_async.Configuration(
+    username = os.environ["USERNAME"],
+    password = os.environ["PASSWORD"]
+)
+
+# Configure API key authorization: AccessToken
+configuration.api_key['AccessToken'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['AccessToken'] = 'Bearer'
+
+# Configure API key authorization: SudoParam
+configuration.api_key['SudoParam'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['SudoParam'] = 'Bearer'
+
+# Configure API key authorization: Token
+configuration.api_key['Token'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['Token'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+async with gitea_async.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = gitea_async.UserApi(api_client)
+    username = 'username_example' # str | username of the user
+    state = 'open' # str | State of the project (open, closed, all) (optional) (default to 'open')
+    page = 56 # int | page number of results to return (1-based) (optional)
+    limit = 56 # int | page size of results (optional)
+
+    try:
+        # List a user's projects
+        api_response = await api_instance.user_list_projects(username, state=state, page=page, limit=limit)
+        print("The response of UserApi->user_list_projects:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling UserApi->user_list_projects: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **username** | **str**| username of the user | 
+ **state** | **str**| State of the project (open, closed, all) | [optional] [default to &#39;open&#39;]
+ **page** | **int**| page number of results to return (1-based) | [optional] 
+ **limit** | **int**| page size of results | [optional] 
+
+### Return type
+
+[**List[Project]**](Project.md)
+
+### Authorization
+
+[TOTPHeader](../README.md#TOTPHeader), [AuthorizationHeaderToken](../README.md#AuthorizationHeaderToken), [SudoHeader](../README.md#SudoHeader), [BasicAuth](../README.md#BasicAuth), [AccessToken](../README.md#AccessToken), [SudoParam](../README.md#SudoParam), [Token](../README.md#Token)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | ProjectList |  -  |
+**404** | APINotFound is a not found empty response |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **user_list_repos**
 > List[Repository] user_list_repos(username, page=page, limit=limit)
 
@@ -8891,7 +11029,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_update_avatar**
-> user_update_avatar(body=body)
+> user_update_avatar(update_user_avatar_option=update_user_avatar_option)
 
 Update Avatar
 
@@ -8968,11 +11106,11 @@ configuration.api_key['Token'] = os.environ["API_KEY"]
 async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
-    body = gitea_async.UpdateUserAvatarOption() # UpdateUserAvatarOption |  (optional)
+    update_user_avatar_option = gitea_async.UpdateUserAvatarOption() # UpdateUserAvatarOption |  (optional)
 
     try:
         # Update Avatar
-        await api_instance.user_update_avatar(body=body)
+        await api_instance.user_update_avatar(update_user_avatar_option=update_user_avatar_option)
     except Exception as e:
         print("Exception when calling UserApi->user_update_avatar: %s\n" % e)
 ```
@@ -8984,7 +11122,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **body** | [**UpdateUserAvatarOption**](UpdateUserAvatarOption.md)|  | [optional] 
+ **update_user_avatar_option** | [**UpdateUserAvatarOption**](UpdateUserAvatarOption.md)|  | [optional] 
 
 ### Return type
 
@@ -9008,7 +11146,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **user_update_o_auth2_application**
-> OAuth2Application user_update_o_auth2_application(id, body)
+> OAuth2Application user_update_o_auth2_application(id, create_o_auth2_application_options)
 
 update an OAuth2 Application, this includes regenerating the client secret
 
@@ -9087,11 +11225,11 @@ async with gitea_async.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = gitea_async.UserApi(api_client)
     id = 56 # int | application to be updated
-    body = gitea_async.CreateOAuth2ApplicationOptions() # CreateOAuth2ApplicationOptions | 
+    create_o_auth2_application_options = gitea_async.CreateOAuth2ApplicationOptions() # CreateOAuth2ApplicationOptions | 
 
     try:
         # update an OAuth2 Application, this includes regenerating the client secret
-        api_response = await api_instance.user_update_o_auth2_application(id, body)
+        api_response = await api_instance.user_update_o_auth2_application(id, create_o_auth2_application_options)
         print("The response of UserApi->user_update_o_auth2_application:\n")
         pprint(api_response)
     except Exception as e:
@@ -9106,7 +11244,7 @@ async with gitea_async.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **int**| application to be updated | 
- **body** | [**CreateOAuth2ApplicationOptions**](CreateOAuth2ApplicationOptions.md)|  | 
+ **create_o_auth2_application_options** | [**CreateOAuth2ApplicationOptions**](CreateOAuth2ApplicationOptions.md)|  | 
 
 ### Return type
 
@@ -9126,6 +11264,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | OAuth2Application |  -  |
+**400** | APIError is error format response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -9242,6 +11381,8 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **201** | GPGKey |  -  |
+**401** | APIUnauthorizedError is an unauthorized error response |  * message -  <br>  * url -  <br>  |
+**403** | APIForbiddenError is a forbidden error response |  * message -  <br>  * url -  <br>  |
 **404** | APINotFound is a not found empty response |  -  |
 **422** | APIValidationError is error format response related to input validation |  * message -  <br>  * url -  <br>  |
 

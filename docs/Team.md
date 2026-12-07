@@ -12,9 +12,10 @@ Name | Type | Description | Notes
 **includes_all_repositories** | **bool** | Whether the team has access to all repositories in the organization | [optional] 
 **name** | **str** | The name of the team | [optional] 
 **organization** | [**Organization**](Organization.md) |  | [optional] 
-**permission** | **str** |  | [optional] 
-**units** | **List[str]** |  | [optional] 
+**permission** | [**AccessLevelName**](AccessLevelName.md) |  | [optional] 
+**units** | **List[str]** | Deprecated: This variable should be replaced by UnitsMap and will be dropped in later versions. | [optional] 
 **units_map** | **Dict[str, str]** |  | [optional] 
+**visibility** | [**TeamVisibility**](TeamVisibility.md) | Team visibility within the organization. \&quot;private\&quot; teams are only listable by members and org owners; \&quot;limited\&quot; teams are listable by any organization member; \&quot;public\&quot; teams are listable by any signed-in user. | [optional] 
 
 ## Example
 

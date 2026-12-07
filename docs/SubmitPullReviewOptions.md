@@ -7,7 +7,7 @@ SubmitPullReviewOptions are options to submit a pending pull request review
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **body** | **str** |  | [optional] 
-**event** | **str** |  | [optional] 
+**event** | [**ReviewStateType**](ReviewStateType.md) |  | [optional] 
 
 ## Example
 
